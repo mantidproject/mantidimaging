@@ -10,11 +10,12 @@ from typing import TYPE_CHECKING, Any, cast
 from uuid import UUID
 
 import numpy as np
-from PyQt6.QtCore import Qt, pyqtSignal, QUrl, QPoint
-from PyQt6.QtGui import QIcon, QDragEnterEvent, QDropEvent, QDesktopServices
+from PyQt6.QtCore import Qt, pyqtSignal, QUrl, QPoint, QDir
+from PyQt6.QtGui import QIcon, QDragEnterEvent, QDropEvent, QDesktopServices, QFont, QPalette, QColor
 from PyQt6.QtGui import QAction
 from PyQt6.QtWidgets import QDialog, QLabel, QMessageBox, QMenu, QFileDialog, QSplitter, \
-    QTreeWidgetItem, QTreeWidget, QDockWidget, QWidget, QVBoxLayout
+    QTreeWidgetItem, QTreeWidget, QDockWidget, QWidget, QVBoxLayout, QApplication
+from qt_material import apply_stylesheet
 
 from mantidimaging.core.data import ImageStack
 from mantidimaging.core.io.utility import find_first_file_that_is_possibly_a_sample
