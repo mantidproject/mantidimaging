@@ -698,13 +698,32 @@ class MainWindowPresenter(BasePresenter):
         self.add_images_to_existing_dataset(dataset_id, new_images, images_type)
 
     def add_images_to_existing_dataset(self, dataset_id: uuid.UUID, new_images: ImageStack, images_type: str):
+        """
+        Add or replace images in a dataset. When moving stacks accross datasets,
+        update visualiser rather than creating a new one.
+        """
         dataset = self.get_dataset(dataset_id)
         assert dataset is not None
         dataset.set_stack_by_type_name(images_type, new_images)
-        self.create_single_tabbed_images_stack(new_images)
+        existing_visualiser = self.stack_visualisers.get(new_images.id)
+        if existing_visualiser is None:
+            self.create_single_tabbed_images_stack(new_images)
+        else:
+            self._rename_existing_visualiser(new_images, existing_visualiser)
         self.update_dataset_tree()
         self._close_unused_visualisers()
+        if existing_visualiser is not None:
+            self._restore_and_focus_tab(new_images.id)
+            self._set_tree_view_selection_with_id(new_images.id)
         self.view.model_changed.emit()
+
+    def _rename_existing_visualiser(self, images: ImageStack, visualiser: StackVisualiserView) -> None:
+        other_window_titles = []
+        for stack_id, other_visualiser in self.stack_visualisers.items():
+            if stack_id != images.id:
+                other_window_titles.append(other_visualiser.windowTitle())
+        images.make_name_unique(other_window_titles)
+        visualiser.setWindowTitle(images.name)
 
     def _close_unused_visualisers(self):
         visualisers = set(self.stack_visualisers.keys())
