@@ -5,18 +5,13 @@ from __future__ import annotations
 import time
 from logging import getLogger
 
-from PyQt6 import QtCore
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtWidgets import QMainWindow, QMessageBox, QDialog, QApplication, QWidget
+from PyQt6.QtWidgets import QMainWindow, QMessageBox, QDialog, QWidget
 
 from mantidimaging.gui.utility import compile_ui
 
 LOG = getLogger(__name__)
 perf_logger = getLogger("perf." + __name__)
-settings = QtCore.QSettings('mantidproject', 'Mantid Imaging')
-
-if not settings.contains("theme_selection") or settings.value("theme_selection") is None:
-    settings.setValue('theme_selection', 'Fusion')
 
 
 class BaseMainWindowView(QMainWindow):
@@ -26,7 +21,6 @@ class BaseMainWindowView(QMainWindow):
         super().__init__(parent)
 
         self._has_shown = False
-        QApplication.instance().setStyle(settings.value('theme_selection'))
 
         if ui_file is not None:
             compile_ui(ui_file, self)

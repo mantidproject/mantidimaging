@@ -104,6 +104,10 @@ def setup_application() -> QApplication:
         extra_style = extra_style_default
     q_application.setFont(QFont(system_font_info.family(), int(extra_style['font_size'].replace('px', ''))))
 
+    if settings.value('theme_selection') is None:
+        settings.setValue('theme_selection', 'Fusion')
+    q_application.setStyle(settings.value('theme_selection'))
+
     q_application.setApplicationName("Mantid Imaging")
     q_application.setOrganizationName("mantidproject")
     q_application.setOrganizationDomain("mantidproject.org")

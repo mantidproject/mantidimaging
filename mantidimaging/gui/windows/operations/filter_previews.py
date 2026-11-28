@@ -103,14 +103,18 @@ class FilterPreviews(GraphicsLayoutWidget):
         self.image_diff_overlay.clear()
 
     def cleanup(self) -> None:
-        self.imageview_before.cleanup()
-        self.imageview_after.cleanup()
-        self.imageview_difference.cleanup()
+        for image_view in self.all_imageviews:
+            image_view.cleanup()
+
+        self.image_layout.clear()
+        # Clear up ViewBox on event loop instead of waitig relying on garbage collection
+        for image_view in self.all_imageviews:
+            image_view.deleteLater()
+
         del self.imageview_before
         del self.imageview_after
         del self.imageview_difference
         del self.all_imageviews
-        self.image_layout.clear()
 
     def init_histogram(self) -> PlotItem:
         histogram = self.addPlot(labels=histogram_axes_labels, lockAspect=True, colspan=3)
