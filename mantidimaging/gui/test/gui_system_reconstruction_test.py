@@ -38,13 +38,15 @@ class TestGuiSystemReconstruction(GuiSystemBase):
         wait_until(lambda: self.recon_window.presenter.model.images is not None, max_retry=600)
 
     def tearDown(self) -> None:
-        wait_until(lambda: len(self.recon_window.presenter.async_tracker) == 0)
-        self.recon_window.close()
-        assert isinstance(self.main_window.recon, ReconstructWindowView)
-        self.assertFalse(self.main_window.recon.isVisible())
-        self._close_image_stacks()
-        self.mock_show_error_dialog.assert_not_called()
-        super().tearDown()
+        try:
+            wait_until(lambda: len(self.recon_window.presenter.async_tracker) == 0)
+            self.recon_window.close()
+            assert isinstance(self.main_window.recon, ReconstructWindowView)
+            self.assertFalse(self.main_window.recon.isVisible())
+            self._close_image_stacks()
+            self.mock_show_error_dialog.assert_not_called()
+        finally:
+            super().tearDown()
 
     def test_correlate(self):
         expected_initial_cor = 64.0
