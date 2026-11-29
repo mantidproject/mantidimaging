@@ -59,6 +59,11 @@ SINO_TEXT = "Sinograms"
 
 LOG = getLogger(__name__)
 perf_logger = getLogger("perf." + __name__)
+_applied_theme_state: tuple[Any, ...] | None = None
+
+
+def _application_theme_state(app: QApplication) -> tuple[Any, ...]:
+    return (app.font(), app.palette(), app.style().objectName(), app.styleSheet(), app.styleHints().colorScheme())
 
 
 class QTreeDatasetWidgetItem(QTreeWidgetItem):
@@ -220,16 +225,25 @@ class MainWindowView(BaseMainWindowView):
             self.welcome_presenter.recolor_links()
 
     def apply_theme(self, theme: str, dark_mode: bool | None, font_family: str, extra_style: dict[str, Any]) -> None:
+        """
+        Apply theme to application, updating specific UI elements as needed.
+        Use global theme state to avoid redundant updates wich may otherwise trigger unnecessary UI
+        refreshes impacting system test performance.
+        """
+        global _applied_theme_state
         app = QApplication.instance()
-        font_size = int(extra_style['font_size'].replace('px', ''))
-        app.setFont(QFont(font_family, font_size))
-        if theme == 'Fusion':
-            self.apply_fusion_theme(dark_mode)
-        else:
-            apply_stylesheet(app, theme=theme, invert_secondary=False, extra=extra_style)
-            # qt-material uses px by default so need to switch to selected pt
-            font_override = f'\n*, QGroupBox {{ font-size: {font_size}pt; }}'
-            app.setStyleSheet(app.styleSheet() + font_override)
+        requested_state = (app, theme, dark_mode, font_family, tuple(sorted(extra_style.items())))
+        if _applied_theme_state != (*requested_state, _application_theme_state(app)):
+            font_size = int(extra_style['font_size'].replace('px', ''))
+            app.setFont(QFont(font_family, font_size))
+            if theme == 'Fusion':
+                self.apply_fusion_theme(dark_mode)
+            else:
+                apply_stylesheet(app, theme=theme, invert_secondary=False, extra=extra_style)
+                # qt-material uses px by default so need to switch to selected pt
+                font_override = f'\n*, QGroupBox {{ font-size: {font_size}pt; }}'
+                app.setStyleSheet(app.styleSheet() + font_override)
+            _applied_theme_state = (*requested_state, _application_theme_state(app))
         self.refresh_welcome_links()
 
     @staticmethod
