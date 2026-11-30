@@ -12,6 +12,7 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtTest import QTest
 from PyQt6.QtWidgets import QApplication, QMessageBox, QInputDialog, QDialog
 import pytest
+import pyqtgraph as pg
 
 from mantidimaging.core.utility.data_containers import FILE_TYPES
 from mantidimaging.test_helpers.qt_test_message_handler import qt_message_handler
@@ -64,6 +65,9 @@ class GuiSystemBase(unittest.TestCase):
                    message="Main window did not close within 3 seconds")
         self.assertDictEqual(self.main_window.presenter.model.datasets, {})
         del self.main_window
+        # Clear stored views to avoid build-up in graveyard slowing down subsequent tests on rebuild
+        pg.ViewBox.AllViews.clear()
+        pg.ViewBox.NamedViews.clear()
 
         # if self._outcome.result._excinfo is None then there were no AssertionErrors during the test
         test_error = self._outcome.result._excinfo  # type: ignore
