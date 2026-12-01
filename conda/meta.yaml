@@ -37,13 +37,13 @@ requirements:
     - cil=26.0.*
     - ccpi-regulariser=25.0.*
     - jenkspy=0.4.*
-    - pyqt=5.15.*
-    - pyqtgraph=0.13.7
+    - pyqt>=6.12,<6.13
+    - pyqtgraph>=0.14,<0.15
     - qt-material=2.14
     - darkdetect=0.8.0
     - ccpi-viewer=25.0.*
-    - vtk=*=qt*
-    - qt-gtk-platformtheme # [linux]
+    - vtk>=9.6.2,<9.6.3
+    - qt6-gtk-platformtheme # [linux]
 
 
 build:
