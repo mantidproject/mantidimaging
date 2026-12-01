@@ -27,7 +27,7 @@ build-gpu = ["runtime", "runtime-gpu", "gpu-verify", "build"]
 mypy = "==1.17"
 pyright = "==1.1.410"
 yapf = "0.43.*"
-ruff = "0.3.7.*"
+ruff = ">=0.9,<1"
 types-requests = "*"
 types-pyyaml = "*"
 types-docutils = "*"
@@ -45,7 +45,7 @@ parameterized = "0.9.*"
 # Packages required for development and building
 [feature.dev.dependencies]
 gitpython = "3.1.*"
-coverage = ">=7.0,<7.5"
+coverage = ">=7.6,<8"
 coveralls = "4.1.*"
 pyinstaller = "6.14.*"
 make = "==4.3"
@@ -64,14 +64,14 @@ eyes-images = "==5.23.*"
 # Core packages required at runtime
 [feature.runtime.dependencies]
 # Core Python and utilities
-python = "3.12.*"
+python = "3.13.*"
 pip = "*"
-numpy = "2.0.*"
+numpy = ">=2.1,<3"
 scipy = "1.18.*"
 numba = "0.61.*"
 numexpr = "2.10.*"
 requests = "2.32.*"
-psutil = "5.9.*"
+psutil = ">=6.1,<8"
 pyyaml = "*"
 
 # Data I/O and file handling
@@ -94,7 +94,7 @@ ccpi-viewer = "25.0.*"
 
 # Visualization and GUI
 vtk = { version = ">=9.2.6,<9.4", build = "qt*" }
-pyqt = { version = "5.15.11.*", build = "py312h*_2" }
+pyqt = { version = "5.15.11.*", build = "py313h*_2" }
 qt-main = "5.15.15.*"
 pyqtgraph = "0.13.7.*"
 qt-material = "2.14.*"
@@ -139,7 +139,6 @@ __cuda = "12.9.*"
 
 # Packages required for building and uploading conda packages
 [feature.build.dependencies]
-boa = "*" #could potentially be removed with the migration to rattler-build
 anaconda-client = "*"
 conda-build = "*" #could potentially be removed with the migration to pixi
 rattler-build = "*"
