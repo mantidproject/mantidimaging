@@ -76,10 +76,15 @@ def main() -> None:
     """
     default_output_dir = Path.cwd() / "mock_dataset_copy"
     parser = argparse.ArgumentParser(description="Make copy of dataset at a specified rate (s)")
-    parser.add_argument("-s", "--source_dir", required=True, help="Source directory containing dataset to copy")
+    parser.add_argument("-s",
+                        "--source_dir",
+                        type=Path,
+                        required=True,
+                        help="Source directory containing dataset to copy")
     parser.add_argument("-d",
                         "--dest_dir",
                         default=default_output_dir,
+                        type=Path,
                         required=False,
                         help="Destination directory to copy dataset to")
     parser.add_argument("-r",
