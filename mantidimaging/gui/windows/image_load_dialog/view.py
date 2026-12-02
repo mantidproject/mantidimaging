@@ -2,7 +2,7 @@
 # SPDX - License - Identifier: GPL-3.0-or-later
 from __future__ import annotations
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QSize
 from PyQt6.QtWidgets import QComboBox, QCheckBox, QLabel, QMessageBox, QTreeWidget, QTreeWidgetItem, QPushButton, \
     QSizePolicy, QHeaderView, QSpinBox, QFileDialog, QDialogButtonBox, QWidget
 
@@ -41,6 +41,8 @@ class ImageLoadDialog(BaseDialogView):
         for n, file_info in enumerate(FILE_TYPES):
             self.fields[file_info.fname] = self.create_file_input(n, file_info)
 
+        self._pad_use_column_header()
+
         self.sample = self.fields["Sample"]
 
         self.step_all.clicked.connect(self._set_all_step)
@@ -60,6 +62,13 @@ class ImageLoadDialog(BaseDialogView):
 
         self.pixel_bit_depth.hide()
         self.label_pixel_bit_depth.hide()
+
+    def _pad_use_column_header(self) -> None:
+        """Ensure header sections have a small margin to avoid text cutt-off"""
+        header = self.tree.header()
+        header.ensurePolished()
+        use_width = header.sectionSizeHint(2) + header.fontMetrics().horizontalAdvance("  ")
+        self.tree.headerItem().setSizeHint(2, QSize(use_width, header.sizeHint().height()))
 
     def create_file_input(self, position: int, file_info: FILE_TYPES) -> Field:
         section: QTreeWidgetItem = self.tree.topLevelItem(position)
