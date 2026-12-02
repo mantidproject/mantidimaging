@@ -253,7 +253,7 @@ class MIImageView(ImageView, BadDataOverlay, AutoColorMenu):
 
         def extended_handler(ev):
             if ev.button() == Qt.MouseButton.LeftButton:
-                self.set_timeline_to_tick_nearest(ev.x())
+                self.set_timeline_to_tick_nearest(ev.position().x())
             original_handler(ev)
 
         self.ui.roiPlot.mousePressEvent = lambda ev: extended_handler(ev)
