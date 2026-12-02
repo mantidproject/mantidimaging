@@ -1,0 +1,1 @@
+#3303: Update PyInstaller to 6.21.* and explicitly include changed Scipy files in the packaging script for Windows
