@@ -97,8 +97,10 @@ vtk = ">=9.6.2,<9.6.3"
 pyqt6 = ">=6.12,<6.13"
 qt6-main = ">=6.12.0,<6.12.1"
 pyqtgraph = ">=0.14,<0.15"
-qt-material = "2.14.*"
 darkdetect = "0.8.0.*"
+
+[feature.runtime.pypi-dependencies]
+qt-material = ">=2.17, <2.18"
 
 # GPU-specific packages - common across all platforms
 [feature.runtime-gpu.dependencies]
