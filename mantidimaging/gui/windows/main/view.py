@@ -264,6 +264,12 @@ class MainWindowView(BaseMainWindowView):
             palette.setColor(QPalette.ColorRole.Link, QColor(42, 130, 218))
             palette.setColor(QPalette.ColorRole.Highlight, QColor(42, 130, 218))
             palette.setColor(QPalette.ColorRole.HighlightedText, Qt.GlobalColor.black)
+            disabled = QPalette.ColorGroup.Disabled
+            disabled_text = QColor(127, 127, 127)
+            palette.setColor(disabled, QPalette.ColorRole.WindowText, disabled_text)
+            palette.setColor(disabled, QPalette.ColorRole.Text, disabled_text)
+            palette.setColor(disabled, QPalette.ColorRole.ButtonText, disabled_text)
+            palette.setColor(disabled, QPalette.ColorRole.Button, QColor(45, 45, 45))
             app.setPalette(palette)
         elif dark_mode is False:
             app.styleHints().setColorScheme(Qt.ColorScheme.Light)
