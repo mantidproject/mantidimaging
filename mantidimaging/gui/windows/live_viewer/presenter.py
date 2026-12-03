@@ -79,6 +79,7 @@ class LiveViewerWindowPresenter(BasePresenter):
                 self.thread.wait(1000)
                 self.request_cancellation = True
         self.handle_roi_change_timer.stop()
+        self.update_image_list_timer.stop()
         self.recalc_pending = False
         self.model = None  # type: ignore # Presenter instance to be destroyed -type can be inconsistent
         self.view = None  # type: ignore # Presenter instance to be destroyed -type can be inconsistent
