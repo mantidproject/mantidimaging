@@ -458,14 +458,9 @@ class ImageWatcher(QObject):
 
         self.out_queue.put(None)
         for item in iter(self.out_queue.get, None):
-            if isinstance(item, dict):
-                if item != self.file_image_number_tracker:
-                    # New folder in tree
-                    for key, _ in item.items():
-                        self.add_sub_directory(key)
-                    self.sort_sub_directory_by_modified_time()
-                    self.file_image_number_tracker = item
-                    self.handle_number_images_change.emit()
+            if isinstance(item, list):
+                self.update_recent_watcher(item[-1:])
+                self.image_changed.emit(item)
 
 
 def find_sub_directories(queue: Queue, out_queue: Queue, go_event: EventClass, exit_event: EventClass):
@@ -480,5 +475,35 @@ def find_sub_directories(queue: Queue, out_queue: Queue, go_event: EventClass, e
                 file_images_tracker[SubDirectory(Path(dirpath))] = len(filenames)
         except FileNotFoundError:
             pass
-        out_queue.put(file_images_tracker)
+
+        sorted_sub_dirs = dict(sorted(file_images_tracker.items(), key=lambda p: p[0].modification_time, reverse=True))
+
+        def is_image_file(file_name):
+            image_extensions = ('tif', 'tiff', 'fits')
+            return file_name.rpartition(".")[2].lower() in image_extensions
+
+        def find_images(directory):
+            image_files = []
+            for file_path in directory.iterdir():
+                if is_image_file(file_path.name):
+                    try:
+                        image_obj = Image_Data(file_path)
+                        image_files.append(image_obj)
+                    except FileNotFoundError:
+                        continue
+
+            return image_files
+
+        for newest_directory in sorted_sub_dirs.keys():
+            try:
+                images = find_images(newest_directory.path)
+            except FileNotFoundError:
+                images = []
+
+            if len(images) > 0:
+                break
+
+        images = sorted(images, key=lambda x: x.image_modified_time)
+
+        out_queue.put(images)
         go_event.clear()
