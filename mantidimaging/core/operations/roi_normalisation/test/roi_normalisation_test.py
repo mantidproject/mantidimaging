@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 import numpy.testing as npt
+from parameterized import parameterized
 
 import mantidimaging.test_helpers.unit_test_helper as th
 from mantidimaging.core.operations.roi_normalisation import RoiNormalisationFilter
@@ -123,20 +124,21 @@ class ROINormalisationTest(unittest.TestCase):
         flat_val = mock.Mock()
         self.assertRaises(ValueError, RoiNormalisationFilter.filter_func, images_mock, roi_mock, mode_val, flat_val)
 
-    def test_on_stack_changed_updates_roi_field(self):
+    @parameterized.expand([
+        ("left", SensibleROI(40, 10, 90, 80), "0, 0, 40, 80"),
+        ("right", SensibleROI(10, 10, 60, 80), "60, 0, 100, 80"),
+        ("top", SensibleROI(10, 40, 90, 80), "0, 0, 100, 40"),
+        ("equal_areas", SensibleROI(25, 20, 75, 80), "0, 0, 25, 80"),
+    ])
+    def test_on_stack_changed_updates_roi_field(self, _, sample_roi, expected_air_region):
         roi_mock = mock.Mock()
-        filter_widget_kwargs = {"roi_field": roi_mock}
-        stack = mock.Mock()
-        with mock.patch("mantidimaging.core.operations.roi_normalisation.roi_normalisation.get_bounding_box"
-                        ) as get_bounding_box_mock:
-            mock_roi = mock.Mock()
-            mock_roi.to_list_string.return_value = "1, 2, 3, 4"
-            get_bounding_box_mock.return_value = mock_roi
+        stack = mock.Mock(width=100, height=80)
+        with mock.patch("mantidimaging.core.operations.roi_normalisation.roi_normalisation.get_bounding_box",
+                        return_value=sample_roi) as get_bounding_box_mock:
+            RoiNormalisationFilter.on_stack_changed({"roi_field": roi_mock}, stack)
 
-            RoiNormalisationFilter.on_stack_changed(filter_widget_kwargs, stack)
-
-            get_bounding_box_mock.assert_called_once_with(stack)
-            roi_mock.setText.assert_called_once_with("1, 2, 3, 4")
+        get_bounding_box_mock.assert_called_once_with(stack)
+        roi_mock.setText.assert_called_once_with(expected_air_region)
 
     def test_on_stack_changed_with_no_stack_does_nothing(self):
         roi_mock = mock.Mock()
