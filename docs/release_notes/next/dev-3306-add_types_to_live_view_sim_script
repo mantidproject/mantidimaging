@@ -1,0 +1,1 @@
+#3306: Add Types and ``__init__`` to Live Viewer simulation script to resolve ''AttributeError''
