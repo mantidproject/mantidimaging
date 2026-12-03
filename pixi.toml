@@ -13,7 +13,7 @@ channels = [
     "https://software.repos.intel.com/python/conda",
 ]
 requires-pixi = ">=0.59,<1.0"
-platforms = ["linux-64", "win-64"]
+platforms = ["linux-64", "win-64", "osx-arm64"]
 
 [environments]
 lint = ["lint", "runtime", "runtime-cpu"]
@@ -62,6 +62,9 @@ setuptools = "72.*"
 eyes-images = "==5.23.*"
 
 # Core packages required at runtime
+[feature.runtime.system-requirements]
+macos = "14.0"
+
 [feature.runtime.dependencies]
 # Core Python and utilities
 python = "3.13.*"
@@ -89,7 +92,6 @@ jenkspy = "0.4.*"
 # Tomography and reconstruction
 algotom = "1.6.*"
 tomopy = "1.15.*"
-cil = "26.0.*"
 ccpi-viewer = "25.0.*"
 
 # Visualization and GUI
@@ -98,6 +100,41 @@ pyqt6 = ">=6.12,<6.13"
 qt6-main = ">=6.12.0,<6.12.1"
 pyqtgraph = ">=0.14,<0.15"
 darkdetect = "0.8.0.*"
+
+[feature.runtime.target.linux-64.dependencies]
+cil = "26.0.*"
+
+[feature.runtime.target.win-64.dependencies]
+cil = "26.0.*"
+
+# TEMPORARY (local development only): CIL publishes no osx-arm64 conda package,
+# so build it from source as a pip git dependency. The toolchain packages below
+# are needed because the build runs without isolation (see [pypi-options]).
+[feature.runtime.target.osx-arm64.dependencies]
+cmake = ">=3.16"
+ninja = "*"
+# cxx-compiler 1.x provides the full Apple toolchain (cctools/ld64); 2.x ships
+# (LLVM clang linking fails against the system linker)
+cxx-compiler = "1.*"
+llvm-openmp = "*"
+scikit-build-core = ">=0.10"
+setuptools_scm = ">=8"
+setuptools = ">=64"
+
+[feature.runtime.target.osx-arm64.pypi-dependencies]
+cil = { git = "https://github.com/TomographicImaging/CIL.git", tag = "v26.0.0" }
+
+# CIL needs to be built in the environment so its CMake build can find the conda
+# toolchain (compiler, OpenMP) listed in the osx-arm64 target above
+[pypi-options]
+no-build-isolation = ["cil"]
+
+# filter OS to evoid MacOS whihc doens;t have CUDA for GPU
+[feature.runtime-gpu]
+platforms = ["linux-64", "win-64"]
+
+[feature.gpu-verify]
+platforms = ["linux-64", "win-64"]
 
 [feature.runtime.pypi-dependencies]
 qt-material = ">=2.17, <2.18"
@@ -112,6 +149,11 @@ cuda-version = "12.9.*"
 ccpi-regulariser = { version = "25.0.*", build = "cuda*" }
 astra-toolbox = { version = "2.4.1.*", build = "cuda*" }
 libastra = { version = "2.4.1.*", build = "cuda*" }
+
+# MacOS uses CPU builds; CUDA and ccpi-regulariser are unavailable on osx-arm64.
+[feature.runtime-cpu.target.osx-arm64.dependencies]
+astra-toolbox = "2.3.1.*"
+libastra = "2.3.1.*"
 
 # Windows-specific GPU packages - Windows (CUDA-enabled builds with specific hashes)
 [feature.runtime-gpu.target.win-64.dependencies]
@@ -138,6 +180,9 @@ cuda = "12.9"
 # Virtual package to ensure CUDA is available on GPU systems - needed for windows
 [feature.gpu-verify.target.win-64.dependencies]
 __cuda = "12.9.*"
+
+[feature.build]
+platforms = ["linux-64", "win-64"]
 
 # Packages required for building and uploading conda packages
 [feature.build.dependencies]
