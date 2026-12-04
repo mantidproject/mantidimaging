@@ -5,18 +5,13 @@ from __future__ import annotations
 import time
 from logging import getLogger
 
-from PyQt5 import QtCore
-from PyQt5.QtCore import Qt, QTimer
-from PyQt5.QtWidgets import QMainWindow, QMessageBox, QDialog, QApplication, QWidget
+from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtWidgets import QMainWindow, QMessageBox, QDialog, QWidget
 
 from mantidimaging.gui.utility import compile_ui
 
 LOG = getLogger(__name__)
 perf_logger = getLogger("perf." + __name__)
-settings = QtCore.QSettings('mantidproject', 'Mantid Imaging')
-
-if not settings.contains("theme_selection") or settings.value("theme_selection") is None:
-    settings.setValue('theme_selection', 'Fusion')
 
 
 class BaseMainWindowView(QMainWindow):
@@ -26,7 +21,6 @@ class BaseMainWindowView(QMainWindow):
         super().__init__(parent)
 
         self._has_shown = False
-        QApplication.instance().setStyle(settings.value('theme_selection'))
 
         if ui_file is not None:
             compile_ui(ui_file, self)
@@ -63,7 +57,7 @@ class BaseMainWindowView(QMainWindow):
         :return: True if the user selects "OK", false otherwise.
         """
         response = QMessageBox.question(self, title, msg)
-        return response == QMessageBox.Yes
+        return response == QMessageBox.StandardButton.Yes
 
     def showEvent(self, ev) -> None:
         super().showEvent(ev)
@@ -82,7 +76,7 @@ class BaseDialogView(QDialog):
         super().__init__(parent)
 
         # Prevents the context help button appearing in the dialog title bar on Windows
-        self.setWindowFlag(Qt.WindowContextHelpButtonHint, False)
+        self.setWindowFlag(Qt.WindowType.WindowContextHelpButtonHint, False)
 
         if ui_file is not None:
             compile_ui(ui_file, self)
@@ -104,7 +98,7 @@ class BaseDialogView(QDialog):
         :return: True if the user selects "Yes", False otherwise.
         """
         response = QMessageBox.question(self, title, msg)
-        return response == QMessageBox.Yes
+        return response == QMessageBox.StandardButton.Yes
 
 
 class BaseWidget(QWidget):
