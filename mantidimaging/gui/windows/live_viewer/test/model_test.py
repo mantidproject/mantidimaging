@@ -62,6 +62,11 @@ class ImageWatcherTest(FakeFSTestCase):
                     self.watcher.queue.put = mock.MagicMock(side_effect=mock_queue_put)
                     self.watcher.out_queue.put = mock.MagicMock(side_effect=mock_out_queue_put)
 
+                    def mock_out_queue_len():
+                        return len(mock_out_queue_list)
+
+                    self.watcher.out_queue.qsize = mock.MagicMock(side_effect=mock_out_queue_len)
+
                     self.watcher.go_event = Event()  # type: ignore
                     self.watcher.exit_event = Event()  # type: ignore
 
@@ -154,7 +159,7 @@ class ImageWatcherTest(FakeFSTestCase):
         self._make_sub_directories(self.top_path, subdir_names)
 
         self.watcher.go_event.set()
-        self.watcher.queue.put(self.top_path)
+        self.watcher.queue.put((self.top_path, {}))
         self._simulate_thread_check_queue()
         for sub_dir in subdir_names:
             self._file_in_sequence(self.top_path / sub_dir, self.watcher.sub_directories.keys())
