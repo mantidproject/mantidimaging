@@ -66,6 +66,7 @@ class LiveViewerWindowPresenter(BasePresenter):
         self.thread: TaskWorkerThread | None = None
         self.recalc_pending = False
         self.recalc_pending_force_clear = False
+        self.request_cancellation = False
 
         self.model.image_cache.use_loading_function(self.load_image_from_path)
 
@@ -73,6 +74,13 @@ class LiveViewerWindowPresenter(BasePresenter):
         """Close the window."""
         if self.model is not None:
             self.model.close()
+        if self.thread is not None:
+            if self.thread.isRunning():
+                self.thread.wait(1000)
+                self.request_cancellation = True
+        self.handle_roi_change_timer.stop()
+        self.update_image_list_timer.stop()
+        self.recalc_pending = False
         self.model = None  # type: ignore # Presenter instance to be destroyed -type can be inconsistent
         self.view = None  # type: ignore # Presenter instance to be destroyed -type can be inconsistent
 
@@ -280,6 +288,9 @@ class LiveViewerWindowPresenter(BasePresenter):
         Consume pending recalculation requests if any and trigger recalculation and/or roi
         updates only if active thread has completed to avoid request loss or race conditions.
         """
+        if self.request_cancellation:
+            return
+
         if thread.error is not None:
             logger.error("Error during background processing: %s", thread.error)
             raise thread.error
