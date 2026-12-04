@@ -111,6 +111,10 @@ def add_hidden_imports(run_options):
 
     imports.extend(["imagecodecs." + x for x in imagecodecs._extensions()] + ["imagecodecs._shared"])
 
+    # scipy requires array_api_compat to be included as a hidden import
+    # https://github.com/pyinstaller/pyinstaller/issues/9450
+    imports.extend(["scipy._external.array_api_compat.numpy.fft"])
+
     run_options.extend([f'--hidden-import={name}' for name in imports])
 
     # Adding dynamic libraries would usually be done via a hook, however when we need to collect them for hidden imports
