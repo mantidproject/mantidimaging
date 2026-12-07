@@ -164,19 +164,34 @@ class RoiNormalisationFilter(BaseFilter):
     @staticmethod
     def on_stack_changed(filter_widget_kwargs: dict[str, QWidget], stack: ImageStack | None) -> None:
         """
-        Refresh the air region ROI when the selected stack changes.
+        Refresh the air region ROI with the largest air region beside or above the sample.
         """
         if stack is None:
             return
         roi_field = filter_widget_kwargs.get('roi_field')
         if roi_field is None:
             return
-        air_roi = get_bounding_box(stack)
+        air_roi = get_air_region(stack)
         roi_field.setText(air_roi.to_list_string())
 
     @staticmethod
     def group_name() -> FilterGroup:
         return FilterGroup.Basic
+
+
+def get_air_region(stack: ImageStack) -> SensibleROI:
+    """
+    Find the largest left, right of top air region ROI strip outside the sample area
+
+    air_rois indexes represent left, right and top strips respectively.
+    """
+    sample_roi = get_bounding_box(stack)
+    air_rois = [
+        SensibleROI(0, 0, sample_roi.left, stack.height),
+        SensibleROI(sample_roi.right, 0, stack.width, stack.height),
+        SensibleROI(0, 0, stack.width, sample_roi.top),
+    ]
+    return max(air_rois, key=lambda roi: roi.width * roi.height)
 
 
 def enable_correct_fields_only(text, flat_file_widget):
