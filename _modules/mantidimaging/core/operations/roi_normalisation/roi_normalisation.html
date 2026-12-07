@@ -679,14 +679,14 @@
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">on_stack_changed</span><span class="p">(</span><span class="n">filter_widget_kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">QWidget</span><span class="p">],</span> <span class="n">stack</span><span class="p">:</span> <span class="n">ImageStack</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Refresh the air region ROI when the selected stack changes.</span>
+<span class="sd">        Refresh the air region ROI with the largest air region beside or above the sample.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">stack</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
         <span class="n">roi_field</span> <span class="o">=</span> <span class="n">filter_widget_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;roi_field&#39;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">roi_field</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
-        <span class="n">air_roi</span> <span class="o">=</span> <span class="n">get_bounding_box</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span>
+        <span class="n">air_roi</span> <span class="o">=</span> <span class="n">get_air_region</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span>
         <span class="n">roi_field</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="n">air_roi</span><span class="o">.</span><span class="n">to_list_string</span><span class="p">())</span></div>
 
 
@@ -696,6 +696,24 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">group_name</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">FilterGroup</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">FilterGroup</span><span class="o">.</span><span class="n">Basic</span></div>
 </div>
+
+
+
+<div class="viewcode-block" id="get_air_region">
+<a class="viewcode-back" href="../../../../../api/mantidimaging.core.operations.roi_normalisation.roi_normalisation.html#mantidimaging.core.operations.roi_normalisation.roi_normalisation.get_air_region">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_air_region</span><span class="p">(</span><span class="n">stack</span><span class="p">:</span> <span class="n">ImageStack</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SensibleROI</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Find the largest left, right of top air region ROI strip outside the sample area</span>
+
+<span class="sd">    air_rois indexes represent left, right and top strips respectively.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">sample_roi</span> <span class="o">=</span> <span class="n">get_bounding_box</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span>
+    <span class="n">air_rois</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">SensibleROI</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sample_roi</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">stack</span><span class="o">.</span><span class="n">height</span><span class="p">),</span>
+        <span class="n">SensibleROI</span><span class="p">(</span><span class="n">sample_roi</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">stack</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">stack</span><span class="o">.</span><span class="n">height</span><span class="p">),</span>
+        <span class="n">SensibleROI</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">stack</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">sample_roi</span><span class="o">.</span><span class="n">top</span><span class="p">),</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">air_rois</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">roi</span><span class="p">:</span> <span class="n">roi</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="n">roi</span><span class="o">.</span><span class="n">height</span><span class="p">)</span></div>
 
 
 
