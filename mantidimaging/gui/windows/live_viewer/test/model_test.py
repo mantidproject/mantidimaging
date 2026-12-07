@@ -14,7 +14,8 @@ from unittest import mock
 import numpy as np
 from PyQt5.QtCore import QFileSystemWatcher, pyqtSignal
 
-from mantidimaging.gui.windows.live_viewer.model import ImageWatcher, ImageCache, Image_Data, find_sub_directories
+from mantidimaging.gui.windows.live_viewer.model import ImageWatcher, ImageCache, Image_Data, find_sub_directories, \
+    find_images
 from mantidimaging.test_helpers.unit_test_helper import FakeFSTestCase
 
 
@@ -65,6 +66,10 @@ class ImageWatcherTest(FakeFSTestCase):
                     def mock_out_queue_len():
                         return len(mock_out_queue_list)
 
+                    def mock_queue_len():
+                        return len(mock_queue_list)
+
+                    self.watcher.queue.qsize = mock.MagicMock(side_effect=mock_queue_len)
                     self.watcher.out_queue.qsize = mock.MagicMock(side_effect=mock_out_queue_len)
 
                     self.watcher.go_event = Event()  # type: ignore
@@ -105,6 +110,7 @@ class ImageWatcherTest(FakeFSTestCase):
     def _simulate_thread_check_queue(self):
         self.watcher.go_event.clear = lambda: self.watcher.exit_event.set()
         find_sub_directories(self.watcher.queue, self.watcher.out_queue, self.watcher.go_event, self.watcher.exit_event)
+        # wait_until(lambda: self.watcher.queue.qsize() > 0)
         self.watcher.check_queue()
 
     def _get_recent_emitted_files(self):
@@ -116,23 +122,24 @@ class ImageWatcherTest(FakeFSTestCase):
     def test_WHEN_find_images_called_THEN_returns_images(self):
         file_list = self._make_simple_dir(self.top_path)
 
-        images_datas = self.watcher.find_images(self.top_path)
+        images_datas = find_images(self.top_path)
 
         images = [image.image_path for image in images_datas]
         self._file_list_count_equal(images, file_list)
 
-    def test_WHEN_find_images_deleted_file_THEN_handles_error(self):
-        # Simulate the case where a file returned by iterdir has been deleted when we come to read it
+    def test_WHEN_find_sub_directories_deleted_file_THEN_handles_error(self):
+        # Simulate the case where a file returned by walk has been deleted when we come to read it
         file_list = self._make_simple_dir(self.top_path)
         self.fs.remove(file_list[0])
 
-        # mocked iterdir() gives full list, but first file as been deleted
-        mock_directory = mock.create_autospec(Path, iterdir=lambda: file_list, instance=True)
+        mock_directory = mock.create_autospec(Path, walk=lambda: [(self.top_path, [], [])], instance=True)
 
-        images_datas = self.watcher.find_images(mock_directory)
+        self.watcher.queue.put((mock_directory, {}))
+        self.watcher.go_event.set()
+        self._simulate_thread_check_queue()
 
-        images = [image.image_path for image in images_datas]
-        self._file_list_count_equal(images, file_list[1:])
+        emitted_images = self._get_recent_emitted_files()
+        self._file_list_count_equal(emitted_images, file_list[1:])
 
     def test_WHEN_empty_dir_THEN_no_files(self):
         self.watcher.changed_directory = self.top_path
