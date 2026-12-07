@@ -564,24 +564,24 @@
 </pre></div>
 </div>
 <p>To set up a developer environment, from with in the cloned directory run:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python3</span> <span class="o">./</span><span class="n">setup</span><span class="o">.</span><span class="n">py</span> <span class="n">create_dev_env</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pixi</span> <span class="n">install</span> <span class="o">-</span><span class="n">e</span> <span class="n">dev</span>
 </pre></div>
 </div>
-<p>This will create a conda environment containing all the packages needed to run and develop Mantid Imaging. The activate command will activate the environment.</p>
+<p>This will create a Pixi environment containing all the packages needed to run and develop Mantid Imaging. The shell command will activate the environment.</p>
 <p>Afterwards the environment can be activated by running:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mamba</span> <span class="n">activate</span> <span class="n">mantidimaging</span><span class="o">-</span><span class="n">dev</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pixi</span> <span class="n">shell</span> <span class="o">-</span><span class="n">e</span> <span class="n">dev</span>
 </pre></div>
 </div>
 <p>To check that the set up was successful, try running the tests from the source directory:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python3</span> <span class="o">-</span><span class="n">m</span> <span class="n">pytest</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pixi</span> <span class="n">run</span> <span class="n">test</span><span class="o">-</span><span class="n">base</span>
 </pre></div>
 </div>
 <p>Mantid Imaging can be run directly from the checked-out git directory:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python3</span> <span class="o">-</span><span class="n">m</span> <span class="n">mantidimaging</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pixi</span> <span class="n">run</span> <span class="n">MI</span><span class="o">-</span><span class="n">gpu</span>
 </pre></div>
 </div>
 <p>or to run with additional diagnostics:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python3</span> <span class="o">-</span><span class="n">X</span> <span class="n">faulthandler</span> <span class="o">-</span><span class="n">m</span> <span class="n">mantidimaging</span> <span class="o">--</span><span class="n">log</span><span class="o">-</span><span class="n">level</span> <span class="n">DEBUG</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pixi</span> <span class="n">run</span> <span class="n">MI</span><span class="o">-</span><span class="n">debug</span><span class="o">-</span><span class="n">gpu</span>
 </pre></div>
 </div>
 </section>

@@ -556,8 +556,8 @@
 <p>This pages contains some Mantid Imaging specific debugging tips.</p>
 <section id="getting-debug-output">
 <h2>Getting Debug Output<a class="headerlink" href="#getting-debug-output" title="Link to this heading">#</a></h2>
-<p>There are several options that can be used so that Mantid Imaging outputs more information as it runs, for example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">X</span> <span class="n">faulthandler</span> <span class="o">-</span><span class="n">W</span> <span class="n">default</span> <span class="o">-</span><span class="n">m</span> <span class="n">mantidimaging</span> <span class="o">--</span><span class="n">log</span><span class="o">-</span><span class="n">level</span> <span class="n">DEBUG</span>
+<p>There are several options that can be used so that Mantid Imaging outputs more information as it runs. These options have been defined in the <cite>pixi.toml</cite> file and can be run using the <cite>pixi</cite> command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pixi</span> <span class="n">run</span> <span class="n">MI</span><span class="o">-</span><span class="n">debug</span><span class="o">-</span><span class="n">base</span>
 </pre></div>
 </div>
 <p>These options:</p>
