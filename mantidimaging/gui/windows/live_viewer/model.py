@@ -297,7 +297,6 @@ class ImageWatcher(QObject):
         self.create_queues_and_events()
         self.create_and_start_process()
         self.file_image_number_tracker: dict[SubDirectory, int] = {}
-        self.processed_image_paths: dict[Path, Image_Data] = {}
 
     def create_queues_and_events(self):
         self.queue = Queue()
@@ -316,25 +315,6 @@ class ImageWatcher(QObject):
             ),
         )
         self.process.start()
-
-    def find_images(self, directory: Path) -> list[Image_Data]:
-        """
-        Find all the images in the directory.
-        """
-        image_files = []
-        for file_path in directory.iterdir():
-            if self._is_image_file(file_path.name):
-                if file_path not in self.processed_image_paths:
-                    try:
-                        image_obj = Image_Data(file_path)
-                        image_files.append(image_obj)
-                        self.processed_image_paths[file_path] = image_obj
-                    except FileNotFoundError:
-                        continue
-                else:
-                    image_files.append(self.processed_image_paths[file_path])
-
-        return image_files
 
     @staticmethod
     def sort_images_by_modified_time(images: list[Image_Data]) -> list[Image_Data]:
@@ -382,17 +362,6 @@ class ImageWatcher(QObject):
             self.go_event.set()
         self.timer.start()
 
-    @staticmethod
-    def _is_image_file(file_name: str) -> bool:
-        """
-        Check if a file is an tiff or tif image file.
-
-        :param file_name: name of file
-        :return: True if file is an image file
-        """
-        image_extensions = ('tif', 'tiff', 'fits')
-        return file_name.rpartition(".")[2].lower() in image_extensions
-
     def remove_path(self) -> None:
         """
         Remove the currently set path
@@ -425,7 +394,6 @@ class ImageWatcher(QObject):
             self.watcher.removePath(str(sub_dir))
 
         del self.sub_directories[sub_dir]
-        self.processed_image_paths = {}
 
     def clear_deleted_sub_directories(self, directory: Path) -> None:
         for sub_dir in list(self.sub_directories):
@@ -445,6 +413,27 @@ class ImageWatcher(QObject):
             elif isinstance(item, dict):
                 for sub in item.values():
                     self.add_sub_directory(sub)
+        # After out_queue is cleared, check if there are more paths to be processed in queue
+        if self.queue.qsize() > 0:
+            self.go_event.set()
+
+
+def is_image_file(file_name):
+    image_extensions = ('tif', 'tiff', 'fits')
+    return file_name.rpartition(".")[2].lower() in image_extensions
+
+
+def find_images(directory):
+    image_files = []
+    for file_path in directory.iterdir():
+        if is_image_file(file_path.name):
+            try:
+                image_obj = Image_Data(file_path)
+                image_files.append(image_obj)
+            except FileNotFoundError:
+                continue
+
+    return image_files
 
 
 def find_sub_directories(queue: Queue, out_queue: Queue, go_event: EventClass, exit_event: EventClass):
@@ -452,6 +441,7 @@ def find_sub_directories(queue: Queue, out_queue: Queue, go_event: EventClass, e
         go_event.wait()
         if exit_event.is_set():
             return
+        go_event.clear()
         directory, sub_dirs = queue.get()
 
         try:
@@ -467,22 +457,6 @@ def find_sub_directories(queue: Queue, out_queue: Queue, go_event: EventClass, e
         sorted_sub_dirs = dict(sorted(sub_dirs.items(), key=lambda p: p[1].modification_time, reverse=True))
         out_queue.put(sorted_sub_dirs)
 
-        def is_image_file(file_name):
-            image_extensions = ('tif', 'tiff', 'fits')
-            return file_name.rpartition(".")[2].lower() in image_extensions
-
-        def find_images(directory):
-            image_files = []
-            for file_path in directory.iterdir():
-                if is_image_file(file_path.name):
-                    try:
-                        image_obj = Image_Data(file_path)
-                        image_files.append(image_obj)
-                    except FileNotFoundError:
-                        continue
-
-            return image_files
-
         for newest_directory in sorted_sub_dirs.keys():
             try:
                 images = find_images(newest_directory)
@@ -495,4 +469,3 @@ def find_sub_directories(queue: Queue, out_queue: Queue, go_event: EventClass, e
         images = sorted(images, key=lambda x: x.image_modified_time)
 
         out_queue.put(images)
-        go_event.clear()
