@@ -109,7 +109,13 @@ def add_hidden_imports(run_options):
         if "test.support" not in ops_module:
             imports.append(f'mantidimaging.core.operations.{ops_module}')
 
-    imports.extend(["imagecodecs." + x for x in imagecodecs._extensions()] + ["imagecodecs._shared"])
+    excluded_codecs = [
+        "_apng", "_brunsli", "_heif", "_jetraw", "_jpegxs", "_lzfse", "_lzham", "_mozjpeg", "_sperr", "_ultrahdr",
+        "_lzo", "_pcodec", "_sz3"
+    ]
+    image_codecs_to_add = ["imagecodecs." + x for x in imagecodecs._extensions() if x not in excluded_codecs]
+
+    imports.extend(image_codecs_to_add + ["imagecodecs._shared"])
 
     # scipy requires array_api_compat to be included as a hidden import
     # https://github.com/pyinstaller/pyinstaller/issues/9450
