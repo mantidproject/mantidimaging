@@ -7,6 +7,7 @@ import typing
 from multiprocessing import Queue, Process, Event
 from multiprocessing.synchronize import Event as EventClass
 from operator import attrgetter
+from queue import Empty
 from typing import TYPE_CHECKING
 from pathlib import Path
 from logging import getLogger
@@ -262,7 +263,6 @@ class ImageWatcher(QObject):
 
     queue: Queue | None = None
     out_queue: Queue | None = None
-    go_event: EventClass | None = None
     exit_event: EventClass | None = None
 
     def __init__(self, directory: Path):
@@ -301,7 +301,6 @@ class ImageWatcher(QObject):
     def create_queues_and_events(self):
         self.queue = Queue()
         self.out_queue = Queue()
-        self.go_event = Event()
         self.exit_event = Event()
 
     def create_and_start_process(self):
@@ -310,7 +309,6 @@ class ImageWatcher(QObject):
             args=(
                 self.queue,
                 self.out_queue,
-                self.go_event,
                 self.exit_event,
             ),
         )
@@ -358,8 +356,6 @@ class ImageWatcher(QObject):
 
         if self.queue is not None:
             self.queue.put((self.directory, self.sub_directories))
-        if self.go_event is not None:
-            self.go_event.set()
         self.timer.start()
 
     def remove_path(self) -> None:
@@ -413,9 +409,6 @@ class ImageWatcher(QObject):
             elif isinstance(item, dict):
                 for sub in item.values():
                     self.add_sub_directory(sub)
-        # After out_queue is cleared, check if there are more paths to be processed in queue
-        if self.queue.qsize() > 0:
-            self.go_event.set()
 
 
 def is_image_file(file_name):
@@ -436,13 +429,13 @@ def find_images(directory):
     return image_files
 
 
-def find_sub_directories(queue: Queue, out_queue: Queue, go_event: EventClass, exit_event: EventClass):
-    while True:
-        go_event.wait()
-        if exit_event.is_set():
-            return
-        go_event.clear()
-        directory, sub_dirs = queue.get()
+def find_sub_directories(queue: Queue, out_queue: Queue, exit_event: EventClass):
+    """Wait for scan requests directly, without platform-dependent queue-size checks."""
+    while not exit_event.is_set():
+        try:
+            directory, sub_dirs = queue.get(timeout=1)
+        except Empty:
+            continue
 
         try:
             for dirpath, _, _ in directory.walk():
