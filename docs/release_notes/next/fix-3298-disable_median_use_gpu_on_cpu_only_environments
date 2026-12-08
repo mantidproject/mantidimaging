@@ -1,0 +1,1 @@
+#3298: Disable the "Use GPU" option of the Median operation on CPU only environments, where ticking it caused an error.
