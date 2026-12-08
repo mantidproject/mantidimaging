@@ -1,0 +1,1 @@
+#3309: The pixel size is now set when loading data or when creating a geometry in the Geometry window, and can no longer be edited in the Reconstruction window.

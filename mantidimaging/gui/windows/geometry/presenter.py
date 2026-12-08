@@ -69,6 +69,20 @@ class GeometryWindowPresenter(BasePresenter):
 
         self.refresh_plot(current_stack)
 
+    def handle_stack_modified(self) -> None:
+        # The pixel size can change under an open window, e.g. when a log file is loaded
+        current_stack_uuid = self.view.current_stack
+        if current_stack_uuid is None:
+            return
+
+        stack = self.main_window.get_stack(current_stack_uuid)
+        if stack is not None:
+            self._update_pixel_size(stack)
+
+    def _update_pixel_size(self, stack: ImageStack) -> None:
+        self.view.pixel_size = f"{stack.pixel_size} microns" if stack.pixel_size else "Not set"
+        self.view.new_pixel_size = stack.pixel_size
+
     def update_parameters(self, stack: ImageStack) -> None:
         if stack.geometry is None:
             raise RuntimeError("Attempted to update parameters for ImageStack without geometry")
@@ -93,6 +107,7 @@ class GeometryWindowPresenter(BasePresenter):
 
         self.view.type = geometry_type
         self.view.angles = angle_range
+        self._update_pixel_size(stack)
         self.view.rotation_axis = mi_cor
         self.view.tilt = mi_tilt
         self.view.source_position = src_val
@@ -107,6 +122,7 @@ class GeometryWindowPresenter(BasePresenter):
         self.view.new_max_angle = 360
         self.view.new_source_position = -100.
         self.view.new_detector_position = 100.
+        self._update_pixel_size(stack)
 
     def handle_parameter_updates(self) -> None:
         updated_cor = ScalarCoR(self.view.rotation_axis)
@@ -160,6 +176,7 @@ class GeometryWindowPresenter(BasePresenter):
         if new_type == "Cone 3D":
             geometry_type = GeometryType.CONE3D
 
+        stack.pixel_size = self.view.new_pixel_size
         stack.create_geometry(new_angles, geometry_type)
         assert stack.geometry is not None
         stack.geometry.set_geometry_from_cor_tilt(new_cor, new_tilt)

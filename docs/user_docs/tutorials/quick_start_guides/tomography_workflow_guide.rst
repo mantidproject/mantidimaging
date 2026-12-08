@@ -31,7 +31,7 @@ If they are missed or stored in a different location, the above steps can be rep
 At this stage there is also the option to:
 
 #. Open only a portion of the sample images. This can be done by manually selecting the file increment or by using the "Preview" Button.
-#. Select the pixel size of the detector used in microns. This can also be changed at a later stage.
+#. Select the pixel size of the detector used in microns (103 for this dataset). To change it later, delete the stack's geometry and create a new one with the new value in the Geometry window.
 #. Untick a category of files to not load. For example, if both "Dark Before" and "Dark After" images have been found this can be adjusted to only one.
 
 Read more about loading in :ref:`loading-saving`.
@@ -109,7 +109,6 @@ Now move to the "Reconstruct" tab. At this stage there should several different 
 - Maximum Projection Angle: 360.00
 - Algorithm: FBP-CUDA
 - Reconstruction filter: hann
-- Pixel size (microns): 103
 
 There are many filter options. Experiment with the filters by looking at the slice preview and the corresponding histogram next to it. Filters like "hann" will strongly filter out higher frequency components. In contrast "ram-lak" preserves these higher frequency components resulting in a visibly less smooth histogram.
 

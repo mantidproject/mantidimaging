@@ -245,14 +245,10 @@ class ReconstructWindowViewTest(unittest.TestCase):
         self.view.num_iter = iters
         self.assertEqual(self.view.num_iter, iters)
 
-    def test_pixel_size_property(self):
-        self.assertEqual(self.view.pixel_size, 0)
-
-    @mock.patch("mantidimaging.gui.windows.recon.view.QSignalBlocker")
-    def test_pixel_size_setter(self, _):
-        value = 123
-        self.view.pixel_size = value
-        self.assertEqual(self.view.pixel_size, value)
+    def test_pixel_size_property_comes_from_stack(self):
+        self.view.presenter.get_pixel_size_from_images.return_value = 123.0
+        self.assertEqual(self.view.pixel_size, 123.0)
+        self.assertEqual(self.view.recon_params().pixel_size, 123.0)
 
     def test_recon_params(self):
         rp = self.view.recon_params()

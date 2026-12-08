@@ -179,7 +179,6 @@ class ReconstructWindowPresenter(BasePresenter):
         else:
             self.view.rotation_centre = self.model.last_cor.value
             self.view.tilt = 0.0
-        self.view.pixel_size = self.get_pixel_size_from_images()
         self.do_update_projection()
         self.view.update_recon_hist_needed = True
         self._update_geometry_dependent_ui()

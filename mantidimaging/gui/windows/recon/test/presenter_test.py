@@ -104,14 +104,14 @@ class ReconWindowPresenterTest(unittest.TestCase):
         mock_start_async.assert_not_called()
 
     @mock.patch('mantidimaging.gui.windows.recon.presenter.start_async_task_view')
-    def test_set_current_stack_updates_rotation_centre_and_pixel_size(self, mock_start_async: mock.Mock):
+    def test_set_current_stack_updates_rotation_centre(self, mock_start_async: mock.Mock):
         self.presenter.model._images = None
         # first-time selecting this data after reset
         self.presenter.set_current_stack(self.uuid)
         mock_start_async.assert_called_once()
 
         self.assertEqual(64.0, self.view.rotation_centre)
-        self.assertEqual(TEST_PIXEL_SIZE, self.view.pixel_size)
+        self.assertEqual(TEST_PIXEL_SIZE, self.presenter.get_pixel_size_from_images())
 
     def test_set_current_stack_no_preview_redraw_when_window_closed(self):
         self.view.isVisible = mock.Mock(return_value=False)

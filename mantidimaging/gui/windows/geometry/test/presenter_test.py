@@ -41,6 +41,7 @@ class GeometryWindowPresenterTest(unittest.TestCase):
         self.view.new_tilt = 0
         self.view.new_min_angle = 0
         self.view.new_max_angle = 0
+        self.view.new_pixel_size = 0
         self.view.current_stack = self.uuid
         self.view.conversion_type = "Parallel 3D"
         self.view.source_position_unit = "mm"
@@ -60,6 +61,39 @@ class GeometryWindowPresenterTest(unittest.TestCase):
         self.assertEqual(self.view.type, test_geometry_type)
         self.assertEqual(self.view.rotation_axis, test_stack.geometry.cor.value)
         self.assertEqual(self.view.tilt, test_stack.geometry.tilt)
+
+    def test_create_geometry_sets_pixel_size_on_stack(self):
+        self.view.new_pixel_size = 12.5
+        self.presenter.handle_create_new_geometry()
+        self.assertEqual(self.data.pixel_size, 12.5)
+        self.assertEqual(self.view.pixel_size, "12.5 microns")
+
+    def test_loaded_pixel_size_is_shown_and_kept_by_new_geometry(self):
+        self.data.pixel_size = TEST_PIXEL_SIZE
+        self.presenter.set_default_new_parameters(self.data)
+        self.assertEqual(self.view.new_pixel_size, TEST_PIXEL_SIZE)
+        self.presenter.handle_create_new_geometry()
+        self.assertEqual(self.data.pixel_size, TEST_PIXEL_SIZE)
+        self.assertEqual(self.view.pixel_size, f"{TEST_PIXEL_SIZE} microns")
+
+    def test_modifying_or_converting_geometry_keeps_pixel_size(self):
+        self.view.new_pixel_size = 12.5
+        self.presenter.handle_create_new_geometry()
+        self.view.new_pixel_size = 99.0
+        self.presenter.handle_parameter_updates()
+        self.view.conversion_type = "Cone 3D"
+        self.presenter.handle_convert_geometry()
+        self.assertEqual(self.data.pixel_size, 12.5)
+
+    def test_stack_modified_refreshes_pixel_size(self):
+        self.data.pixel_size = 29.0
+        self.presenter.handle_stack_modified()
+        self.assertEqual(self.view.new_pixel_size, 29.0)
+        self.assertEqual(self.view.pixel_size, "29.0 microns")
+
+    def test_pixel_size_not_set(self):
+        self.presenter.set_default_new_parameters(self.data)
+        self.assertEqual(self.view.pixel_size, "Not set")
 
     def test_create_geometry_button_creates_geometry(self):
         self.reset_new_stack()

@@ -78,7 +78,6 @@ class ReconstructWindowView(BaseMainWindowView):
 
     subsetsSpinBox: QSpinBox
     regPercentSpinBox: QSpinBox
-    pixelSizeSpinBox: QDoubleSpinBox
 
     refineIterationsButton: QPushButton
     reconHelpButton: QPushButton
@@ -248,7 +247,6 @@ class ReconstructWindowView(BaseMainWindowView):
         self.numIterSpinBox.valueChanged.connect(
             lambda: self.presenter.notify(PresN.RECONSTRUCT_PREVIEW_SLICE))  # type: ignore
 
-        self.pixelSizeSpinBox.valueChanged.connect(lambda: self.presenter.notify(PresN.RECONSTRUCT_PREVIEW_SLICE))
         self.alphaSpinBox.valueChanged.connect(lambda: self.presenter.notify(PresN.RECONSTRUCT_PREVIEW_SLICE))
         self.nonNegativeCheckBox.stateChanged.connect(lambda: self.presenter.notify(PresN.RECONSTRUCT_PREVIEW_SLICE))
         self.stochasticCheckBox.stateChanged.connect(lambda: self.presenter.notify(PresN.RECONSTRUCT_PREVIEW_SLICE))
@@ -452,12 +450,7 @@ class ReconstructWindowView(BaseMainWindowView):
 
     @property
     def pixel_size(self) -> float:
-        return self.pixelSizeSpinBox.value()
-
-    @pixel_size.setter
-    def pixel_size(self, value: float) -> None:
-        with QSignalBlocker(self.pixelSizeSpinBox):
-            self.pixelSizeSpinBox.setValue(value)
+        return self.presenter.get_pixel_size_from_images()
 
     @property
     def alpha(self) -> float:

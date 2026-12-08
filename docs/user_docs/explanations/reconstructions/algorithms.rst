@@ -86,8 +86,6 @@ Parameters
       - Description
     * - Reconstruction filter
       - The filter applied during filter back projection. Different filters affect the sharpness and noise characteristics of the reconstruction. For an evaluation of the filters please go to the :ref:`Reconstruction Filters` page.
-    * - Pixel size (microns)
-      - Defines the physical pixel spacing used to convert image distances into real-world units, ensuring correct scaling of attenuation coefficients (e.g. cm⁻¹).
 
 SIRT_CUDA
 ^^^^^^^^^
@@ -148,8 +146,6 @@ Parameters
       - Description
     * - Number of iterations
       - The number of iterations to perform. Higher iteration counts can improve reconstruction quality but will increase computation time. Mantid Imaging provides a refine iterations tool to assist with selecting an appropriate iteration count.
-    * - Pixel size (microns)
-      - Defines the physical pixel spacing used to convert image distances into real-world units, ensuring correct scaling of attenuation coefficients (e.g. cm⁻¹).
 
 TomoPy
 ------
@@ -214,8 +210,6 @@ Parameters
       - Description
     * - Reconstruction filter
       - The filter applied during gridrec. Different filters affect the sharpness and noise characteristics of the reconstruction. For an evaluation of the filters please go to the :ref:`Reconstruction Filters` page.
-    * - Pixel size (microns)
-      - Defines the physical pixel spacing used to convert image distances into real-world units, ensuring correct scaling of attenuation coefficients (e.g. cm⁻¹).
 
 References
 ^^^^^^^^^^
@@ -298,8 +292,6 @@ Parameters
       - When stochastic is enabled, this parameter specifies the number of projections to include in each randomly selected subset. A smaller number of projections per subset can lead to faster iterations but may increase the total number of iterations needed for convergence.
     * - Regularisation percent
       - When stochastic is enabled, this parameter specifies the percentage of the total number of projections to include in each subset for regularisation. This allows the regularisation step to be performed on a representative subset of the data, which can help maintain reconstruction quality while reducing computational cost.
-    * - Pixel size (microns)
-      - Defines the physical pixel spacing used to convert image distances into real-world units, ensuring correct scaling of attenuation coefficients (e.g. cm⁻¹).
 
 Example
 ^^^^^^^

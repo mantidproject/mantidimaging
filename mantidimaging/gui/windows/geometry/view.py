@@ -73,6 +73,7 @@ class GeometryWindowView(BaseMainWindowView):
 
         self.typeDisplay = QLabel("N/A")
         self.angleDisplay = QLabel("N/A")
+        self.pixelSizeDisplay = QLabel("N/A")
         self.corSpinBox = CustomRangeSpinBox()
         self.tiltSpinBox = CustomRangeSpinBox(-45, 45)
         self.sourcePosBox = CustomRangeSpinBox()
@@ -97,6 +98,11 @@ class GeometryWindowView(BaseMainWindowView):
         self.newTiltSpinBox = CustomRangeSpinBox(-45, 45)
         self.newSourcePosBox = CustomRangeSpinBox()
         self.newDetectorPosBox = CustomRangeSpinBox()
+        self.newPixelSizeSpinBox = QDoubleSpinBox()
+        # Enough decimals that a value read from a log file is not rounded when the geometry is created
+        self.newPixelSizeSpinBox.setDecimals(6)
+        self.newPixelSizeSpinBox.setMaximum(99999)
+        self.newPixelSizeSpinBox.setSpecialValueText("Not set")
         self.createGeometryButton = QPushButton("Create Geometry")
 
         # Unit selectors for new geometry
@@ -175,6 +181,7 @@ class GeometryWindowView(BaseMainWindowView):
 
         data_display_group_layout.addRow(QLabel("Type:"), self.typeDisplay)
         data_display_group_layout.addRow(QLabel("Angles:"), self.angleDisplay)
+        data_display_group_layout.addRow(QLabel("Pixel Size:"), self.pixelSizeDisplay)
         data_display_group_layout.addRow(QLabel("COR:"), self.corSpinBox)
         data_display_group_layout.addRow(QLabel("Tilt:"), self.tiltSpinBox)
 
@@ -258,6 +265,7 @@ class GeometryWindowView(BaseMainWindowView):
         new_params_layout.addRow(QLabel(""), self.loadAnglesButton)
         new_params_layout.addRow(QLabel("COR:"), self.newCorSpinBox)
         new_params_layout.addRow(QLabel("Tilt:"), self.newTiltSpinBox)
+        new_params_layout.addRow(QLabel("Pixel Size (microns):"), self.newPixelSizeSpinBox)
 
         # Source position with unit selector
         new_source_pos_widget = QWidget()
@@ -304,6 +312,7 @@ class GeometryWindowView(BaseMainWindowView):
         self.stackSelector.select_eligible_stack()
 
     def _init_connect_signals(self) -> None:
+        self.main_window.stack_modified.connect(self.presenter.handle_stack_modified)
         self.corSpinBox.valueChanged.connect(self.presenter.handle_parameter_updates)
         self.tiltSpinBox.valueChanged.connect(self.presenter.handle_parameter_updates)
         self.detectorPosBox.valueChanged.connect(self.presenter.handle_parameter_updates)
@@ -360,6 +369,22 @@ class GeometryWindowView(BaseMainWindowView):
     @angles.setter
     def angles(self, value) -> None:
         self.angleDisplay.setText(value)
+
+    @property
+    def pixel_size(self) -> str:
+        return self.pixelSizeDisplay.text()
+
+    @pixel_size.setter
+    def pixel_size(self, value: str) -> None:
+        self.pixelSizeDisplay.setText(value)
+
+    @property
+    def new_pixel_size(self) -> float:
+        return self.newPixelSizeSpinBox.value()
+
+    @new_pixel_size.setter
+    def new_pixel_size(self, value: float) -> None:
+        self.newPixelSizeSpinBox.setValue(value)
 
     @property
     def rotation_axis(self) -> float:
