@@ -5,7 +5,11 @@ from __future__ import annotations
 import unittest
 from unittest import mock
 
+from PyQt6.QtCore import QCoreApplication, QEvent
+from pyqtgraph import ViewBox
+
 from mantidimaging.gui.windows.main import MainWindowView
+from mantidimaging.gui.windows.operations.filter_previews import FilterPreviews
 from mantidimaging.gui.windows.operations.view import FiltersWindowView
 from mantidimaging.test_helpers import start_qapplication, mock_versions
 from mantidimaging.gui.windows.operations.presenter import FLAT_FIELDING
@@ -94,3 +98,19 @@ class OperationsWindowsViewTest(unittest.TestCase):
         self.window.lock_scale_changed()
 
         self.window.presenter.do_update_previews.assert_called_once()
+
+
+@start_qapplication
+class FilterPreviewsTest(unittest.TestCase):
+
+    def test_cleanup_releases_named_viewboxes_before_garbage_collection(self):
+        previews = FilterPreviews()
+        image_views = previews.all_imageviews.copy()
+        names = [view.vb.name for view in image_views]
+
+        previews.cleanup()
+        for view in image_views:
+            QCoreApplication.sendPostedEvents(view, QEvent.Type.DeferredDelete)
+
+        for name in names:
+            self.assertNotIn(name, ViewBox.NamedViews)

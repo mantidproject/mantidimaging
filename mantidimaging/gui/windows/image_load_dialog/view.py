@@ -2,8 +2,8 @@
 # SPDX - License - Identifier: GPL-3.0-or-later
 from __future__ import annotations
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtWidgets import QComboBox, QCheckBox, QLabel, QMessageBox, QTreeWidget, QTreeWidgetItem, QPushButton, \
+from PyQt6.QtCore import Qt, QSize
+from PyQt6.QtWidgets import QComboBox, QCheckBox, QLabel, QMessageBox, QTreeWidget, QTreeWidgetItem, QPushButton, \
     QSizePolicy, QHeaderView, QSpinBox, QFileDialog, QDialogButtonBox, QWidget
 
 from mantidimaging.core.io.loader.loader import DEFAULT_PIXEL_SIZE, DEFAULT_IS_SINOGRAM, DEFAULT_PIXEL_DEPTH, \
@@ -33,13 +33,15 @@ class ImageLoadDialog(BaseDialogView):
         self.presenter = LoadPresenter(self)
         self.fields = {}
 
-        self.tree.header().setSectionResizeMode(QHeaderView.ResizeToContents)
-        self.tree.header().setSectionResizeMode(1, QHeaderView.Stretch)
+        self.tree.header().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        self.tree.header().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
         self.tree.header().setStretchLastSection(False)
         self.tree.setTabKeyNavigation(True)
 
         for n, file_info in enumerate(FILE_TYPES):
             self.fields[file_info.fname] = self.create_file_input(n, file_info)
+
+        self._pad_use_column_header()
 
         self.sample = self.fields["Sample"]
 
@@ -47,7 +49,7 @@ class ImageLoadDialog(BaseDialogView):
         self.step_preview.clicked.connect(self._set_preview_step)
         # if accepted load the stack
         self.accepted.connect(self.parent_view.execute_image_file_load)
-        self.ok_button = self.buttonBox.button(QDialogButtonBox.Ok)
+        self.ok_button = self.buttonBox.button(QDialogButtonBox.StandardButton.Ok)
         self.ok_button.setEnabled(False)
 
         # remove the placeholder text from QtCreator
@@ -60,6 +62,13 @@ class ImageLoadDialog(BaseDialogView):
 
         self.pixel_bit_depth.hide()
         self.label_pixel_bit_depth.hide()
+
+    def _pad_use_column_header(self) -> None:
+        """Ensure header sections have a small margin to avoid text cutt-off"""
+        header = self.tree.header()
+        header.ensurePolished()
+        use_width = header.sectionSizeHint(2) + header.fontMetrics().horizontalAdvance("  ")
+        self.tree.headerItem().setSizeHint(2, QSize(use_width, header.sizeHint().height()))
 
     def create_file_input(self, position: int, file_info: FILE_TYPES) -> Field:
         section: QTreeWidgetItem = self.tree.topLevelItem(position)
@@ -112,8 +121,8 @@ class ImageLoadDialog(BaseDialogView):
 
     def show_unrecognised_log_format_error(self, filename: str) -> None:
         url = "https://mantidproject.github.io/mantidimaging/user_docs/explanations/gui/loading_saving.html#load-log-for-stack"
-        msg = QMessageBox(QMessageBox.Critical, "Error", "", parent=self)
-        msg.setTextFormat(Qt.RichText)
+        msg = QMessageBox(QMessageBox.Icon.Critical, "Error", "", parent=self)
+        msg.setTextFormat(Qt.TextFormat.RichText)
         msg.setText(f"The log file '{filename}' could not be read: file format not recognised.<br>"
                     f"See <a href='{url}'>documentation</a> for details of supported formats.")
         if label := msg.findChild(QLabel):

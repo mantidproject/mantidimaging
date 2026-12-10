@@ -9,10 +9,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, NamedTuple
 from collections.abc import Iterable
 
-from PyQt5.QtCore import QSettings, Qt
-from PyQt5.QtGui import QFont, QPalette, QColor
-from PyQt5.QtWidgets import QTabBar, QApplication, QTreeWidgetItem, QMessageBox
-from qt_material import apply_stylesheet
+from PyQt6.QtCore import QSettings
+from PyQt6.QtWidgets import QTabBar, QApplication, QTreeWidgetItem, QMessageBox
 
 from mantidimaging.core.data.dataset import _get_stack_data_type, Dataset
 from mantidimaging.core.data.imagestack import StackNotFoundError, ImageStack
@@ -700,13 +698,32 @@ class MainWindowPresenter(BasePresenter):
         self.add_images_to_existing_dataset(dataset_id, new_images, images_type)
 
     def add_images_to_existing_dataset(self, dataset_id: uuid.UUID, new_images: ImageStack, images_type: str):
+        """
+        Add or replace images in a dataset. When moving stacks accross datasets,
+        update visualiser rather than creating a new one.
+        """
         dataset = self.get_dataset(dataset_id)
         assert dataset is not None
         dataset.set_stack_by_type_name(images_type, new_images)
-        self.create_single_tabbed_images_stack(new_images)
+        existing_visualiser = self.stack_visualisers.get(new_images.id)
+        if existing_visualiser is None:
+            self.create_single_tabbed_images_stack(new_images)
+        else:
+            self._rename_existing_visualiser(new_images, existing_visualiser)
         self.update_dataset_tree()
         self._close_unused_visualisers()
+        if existing_visualiser is not None:
+            self._restore_and_focus_tab(new_images.id)
+            self._set_tree_view_selection_with_id(new_images.id)
         self.view.model_changed.emit()
+
+    def _rename_existing_visualiser(self, images: ImageStack, visualiser: StackVisualiserView) -> None:
+        other_window_titles = []
+        for stack_id, other_visualiser in self.stack_visualisers.items():
+            if stack_id != images.id:
+                other_window_titles.append(other_visualiser.windowTitle())
+        images.make_name_unique(other_window_titles)
+        visualiser.setWindowTitle(images.name)
 
     def _close_unused_visualisers(self):
         visualisers = set(self.stack_visualisers.keys())
@@ -762,47 +779,11 @@ class MainWindowPresenter(BasePresenter):
             theme = settings.value('theme_selection')
             override_os_theme = settings.value('override_os_theme')
         os_theme = settings.value('os_theme')
-        font = QFont(settings.value('default_font_family'), int(extra_style['font_size'].replace('px', '')))
-        app = QApplication.instance()
-
-        app.setFont(font)
+        dark_mode: bool | None = None
         if theme == 'Fusion':
             if override_os_theme == 'False':
-                if os_theme == 'Light':
-                    self.use_fusion_light_mode()
-                elif os_theme == 'Dark':
-                    self.use_fusion_dark_mode()
+                if os_theme in ('Light', 'Dark'):
+                    dark_mode = os_theme == 'Dark'
             else:
-                if use_dark_mode == 'True':
-                    self.use_fusion_dark_mode()
-                else:
-                    self.use_fusion_light_mode()
-            app.setStyle(theme)
-            app.setStyleSheet('')
-        else:
-            apply_stylesheet(app, theme=theme, invert_secondary=False, extra=extra_style)
-
-        self.view.refresh_welcome_links()
-
-    @staticmethod
-    def use_fusion_dark_mode() -> None:
-        palette = QPalette()
-        palette.setColor(QPalette.Window, QColor(53, 53, 53))
-        palette.setColor(QPalette.WindowText, Qt.white)
-        palette.setColor(QPalette.Base, QColor(25, 25, 25))
-        palette.setColor(QPalette.AlternateBase, QColor(53, 53, 53))
-        palette.setColor(QPalette.ToolTipBase, Qt.black)
-        palette.setColor(QPalette.ToolTipText, Qt.white)
-        palette.setColor(QPalette.Text, Qt.white)
-        palette.setColor(QPalette.Button, QColor(53, 53, 53))
-        palette.setColor(QPalette.ButtonText, Qt.white)
-        palette.setColor(QPalette.BrightText, Qt.red)
-        palette.setColor(QPalette.Link, QColor(42, 130, 218))
-        palette.setColor(QPalette.Highlight, QColor(42, 130, 218))
-        palette.setColor(QPalette.HighlightedText, Qt.black)
-        QApplication.instance().setPalette(palette)
-
-    @staticmethod
-    def use_fusion_light_mode() -> None:
-        palette = QPalette()
-        QApplication.instance().setPalette(palette)
+                dark_mode = use_dark_mode == 'True'
+        self.view.apply_theme(theme, dark_mode, settings.value('default_font_family'), extra_style)
