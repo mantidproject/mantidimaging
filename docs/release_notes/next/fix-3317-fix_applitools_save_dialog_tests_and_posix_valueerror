@@ -1,0 +1,1 @@
+#3317: Fixed Nexus output path user deselction ``ValueError`` and incorrect Applitools screenshot baselines for image and nexus dave dialogs.
