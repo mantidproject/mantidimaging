@@ -14,6 +14,6 @@ class NexusSaveDialogTest(BaseEyesTest):
         with mock.patch("mantidimaging.gui.windows.main.MainWindowPresenter.datasets",
                         new_callable=mock.PropertyMock) as mock_datasets:
             mock_datasets.return_value = [Dataset(name='Test Dataset')]
-            self.imaging.actionSaveNeXusFile.trigger()
+            self.imaging.show_nexus_save_dialog()
 
         self.check_target(widget=self.imaging.nexus_save_dialog)
