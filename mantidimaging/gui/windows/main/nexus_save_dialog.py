@@ -26,7 +26,6 @@ class NexusSaveDialog(BaseDialogView):
         self.browseButton.clicked.connect(self._set_save_path)
         self.buttonBox.button(QDialogButtonBox.StandardButton.Save).setEnabled(False)
         self.savePath.textChanged.connect(self.enable_save)
-        self.savePath.editingFinished.connect(self._check_extension)
         self.sampleNameLineEdit.textChanged.connect(self.enable_save)
 
         self.dataset_uuids: list[uuid.UUID] = []
@@ -47,27 +46,21 @@ class NexusSaveDialog(BaseDialogView):
 
     def save_path(self) -> str:
         """
-        :return: The directory of the path as a Python string
+        :return: The directory of the path as a Python string with sample name
         """
-        return str(self.savePath.text())
+        return str(Path(self.savePath.text()) / f"{self.sample_name()}{NXS_EXT}")
 
     def sample_name(self) -> str:
         return str(self.sampleNameLineEdit.text())
 
     def enable_save(self) -> None:
-        self.buttonBox.button(QDialogButtonBox.StandardButton.Save).setEnabled(self.save_path().strip() != ""
+        self.buttonBox.button(QDialogButtonBox.StandardButton.Save).setEnabled(self.savePath.text().strip() != ""
                                                                                and self.sample_name().strip() != "")
 
     def _set_save_path(self) -> None:
-        path = QFileDialog.getSaveFileName(self, "Save NeXus file", "", f"NeXus (*{NXS_EXT})")[0]
-        self.savePath.setText(path)
-        self._check_extension()
-
-    def _check_extension(self) -> None:
-        path = Path(self.save_path())
-        if path.suffix != NXS_EXT:
-            path_with_nxs_ext = path.with_suffix(NXS_EXT)
-            self.savePath.setText(str(path_with_nxs_ext))
+        path = QFileDialog.getExistingDirectory(self, "Select output directory")
+        if path:
+            self.savePath.setText(path)
 
     @property
     def save_as_float(self) -> bool:

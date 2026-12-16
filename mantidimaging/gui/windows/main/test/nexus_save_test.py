@@ -2,6 +2,7 @@
 # SPDX - License - Identifier: GPL-3.0-or-later
 from __future__ import annotations
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from mantidimaging.gui.windows.main.nexus_save_dialog import NexusSaveDialog
@@ -27,7 +28,8 @@ class NexusSaveDialogTest(unittest.TestCase):
     def test_save_path(self):
         save_path = "a/save/path"
         self.nexus_save_dialog.savePath.text = mock.Mock(return_value=save_path)
-        self.assertEqual(save_path, self.nexus_save_dialog.save_path())
+        self.nexus_save_dialog.sampleNameLineEdit.setText("sample")
+        self.assertEqual(str(Path(save_path) / "sample.nxs"), self.nexus_save_dialog.save_path())
 
     def test_sample_name(self):
         sample_name = "sample-name"
@@ -69,16 +71,15 @@ class NexusSaveDialogTest(unittest.TestCase):
         self.assertEqual(self.nexus_save_dialog.dataset_uuids, [dataset_id])
         self.nexus_save_dialog.datasetNames.addItems.assert_called_once_with([dataset_name])
 
-    @mock.patch("mantidimaging.gui.windows.main.nexus_save_dialog.QFileDialog.getSaveFileName")
-    def test_set_save_path_adds_extension(self, get_save_file_name_mock):
-        save_path = "save_path"
-        get_save_file_name_mock.return_value = (save_path, )
+    @mock.patch("mantidimaging.gui.windows.main.nexus_save_dialog.QFileDialog.getExistingDirectory")
+    def test_set_save_path_selects_directory(self, get_existing_directory_mock):
+        get_existing_directory_mock.return_value = "save_dir"
         self.nexus_save_dialog._set_save_path()
-        self.assertEqual(save_path + ".nxs", self.nexus_save_dialog.savePath.text())
+        self.assertEqual("save_dir", self.nexus_save_dialog.savePath.text())
 
-    @mock.patch("mantidimaging.gui.windows.main.nexus_save_dialog.QFileDialog.getSaveFileName")
-    def test_set_save_path_doesnt_add_extension_when_not_needed(self, get_save_file_name_mock):
-        save_path = "save_path.nxs"
-        get_save_file_name_mock.return_value = (save_path, )
+    @mock.patch("mantidimaging.gui.windows.main.nexus_save_dialog.QFileDialog.getExistingDirectory")
+    def test_cancelled_browse_keeps_existing_save_path(self, get_existing_directory_mock):
+        self.nexus_save_dialog.savePath.setText("save_dir")
+        get_existing_directory_mock.return_value = ""
         self.nexus_save_dialog._set_save_path()
-        self.assertEqual(save_path, self.nexus_save_dialog.savePath.text())
+        self.assertEqual("save_dir", self.nexus_save_dialog.savePath.text())
