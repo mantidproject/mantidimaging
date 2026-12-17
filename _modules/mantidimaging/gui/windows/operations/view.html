@@ -498,8 +498,8 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyQt5.QtCore</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyqtSignal</span><span class="p">,</span> <span class="n">QSettings</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyQt5.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">QApplication</span><span class="p">,</span> <span class="n">QCheckBox</span><span class="p">,</span> <span class="n">QComboBox</span><span class="p">,</span> <span class="n">QLabel</span><span class="p">,</span> <span class="n">QPushButton</span><span class="p">,</span> <span class="n">QSizePolicy</span><span class="p">,</span> <span class="n">QSplitter</span><span class="p">,</span> <span class="n">QStyle</span><span class="p">,</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtCore</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyqtSignal</span><span class="p">,</span> <span class="n">QSettings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyQt6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">QApplication</span><span class="p">,</span> <span class="n">QCheckBox</span><span class="p">,</span> <span class="n">QComboBox</span><span class="p">,</span> <span class="n">QLabel</span><span class="p">,</span> <span class="n">QPushButton</span><span class="p">,</span> <span class="n">QSizePolicy</span><span class="p">,</span> <span class="n">QSplitter</span><span class="p">,</span> <span class="n">QStyle</span><span class="p">,</span>
                              <span class="n">QTextEdit</span><span class="p">,</span> <span class="n">QVBoxLayout</span><span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">mantidimaging.core.net.help_pages</span><span class="w"> </span><span class="kn">import</span> <span class="n">open_user_operation_docs</span>
@@ -516,29 +516,29 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">mantidimaging.gui.windows.main</span><span class="w"> </span><span class="kn">import</span> <span class="n">MainWindowView</span>  <span class="c1"># noqa:F401  # pragma: no cover</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">mantidimaging.gui.widgets.mi_mini_image_view.view</span><span class="w"> </span><span class="kn">import</span> <span class="n">MIMiniImageView</span>
 
-<span class="n">settings</span> <span class="o">=</span> <span class="n">QSettings</span><span class="p">(</span><span class="s1">&#39;mantidproject&#39;</span><span class="p">,</span> <span class="s1">&#39;Mantid Imaging&#39;</span><span class="p">)</span>
+<span class="n">settings</span> <span class="o">=</span> <span class="n">QSettings</span><span class="p">(</span><span class="s1">'mantidproject'</span><span class="p">,</span> <span class="s1">'Mantid Imaging'</span><span class="p">)</span>
 
 <span class="n">LOG</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_strip_filter_name</span><span class="p">(</span><span class="n">filter_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Removes hyphens and spaces from a filter name and makes it all lower case.</span>
 <span class="sd">    :param filter_name: The human-readable filter name.</span>
 <span class="sd">    :return: The stripped filter name.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">filter_name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">filter_name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="FiltersWindowView">
 <a class="viewcode-back" href="../../../../../api/mantidimaging.gui.windows.operations.view.html#mantidimaging.gui.windows.operations.view.FiltersWindowView">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FiltersWindowView</span><span class="p">(</span><span class="n">BaseMainWindowView</span><span class="p">):</span>
     <span class="n">auto_update_triggered</span> <span class="o">=</span> <span class="n">pyqtSignal</span><span class="p">()</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Emitted when the filter, filter properties or data has changed.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Emitted when the filter, filter properties or data has changed."""</span>
     <span class="n">filter_applied</span> <span class="o">=</span> <span class="n">pyqtSignal</span><span class="p">()</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Emitted when a filter has been applied to the data.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Emitted when a filter has been applied to the data."""</span>
     <span class="n">previews_updated</span> <span class="o">=</span> <span class="n">pyqtSignal</span><span class="p">()</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Emitted when the previews have been updated.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Emitted when the previews have been updated."""</span>
     <span class="n">window_ready</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="n">splitter</span><span class="p">:</span> <span class="n">QSplitter</span>
@@ -552,6 +552,9 @@
 
     <span class="n">previewsLayout</span><span class="p">:</span> <span class="n">QVBoxLayout</span>
     <span class="n">previews</span><span class="p">:</span> <span class="n">FilterPreviews</span>
+    <span class="n">preview_image_before</span><span class="p">:</span> <span class="n">MIMiniImageView</span>
+    <span class="n">preview_image_after</span><span class="p">:</span> <span class="n">MIMiniImageView</span>
+    <span class="n">preview_image_difference</span><span class="p">:</span> <span class="n">MIMiniImageView</span>
     <span class="n">stackSelector</span><span class="p">:</span> <span class="n">DatasetSelectorWidgetView</span>
 
     <span class="n">notification_icon</span><span class="p">:</span> <span class="n">QLabel</span>
@@ -566,7 +569,7 @@
     <span class="n">safeApply</span><span class="p">:</span> <span class="n">QCheckBox</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">main_window</span><span class="p">:</span> <span class="n">MainWindowView</span><span class="p">):</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s1">&#39;gui/ui/filters_window.ui&#39;</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s1">'gui/ui/filters_window.ui'</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">main_window</span> <span class="o">=</span> <span class="n">main_window</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">presenter</span> <span class="o">=</span> <span class="n">FiltersWindowPresenter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">main_window</span><span class="p">)</span>
@@ -591,7 +594,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">applyToAllButton</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">presenter</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="n">PresNotification</span><span class="o">.</span><span class="n">APPLY_FILTER_TO_ALL</span><span class="p">))</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">previews</span> <span class="o">=</span> <span class="n">FilterPreviews</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">previews</span><span class="o">.</span><span class="n">setSizePolicy</span><span class="p">(</span><span class="n">QSizePolicy</span><span class="o">.</span><span class="n">Expanding</span><span class="p">,</span> <span class="n">QSizePolicy</span><span class="o">.</span><span class="n">Expanding</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">preview_image_before</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">previews</span><span class="o">.</span><span class="n">imageview_before</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">preview_image_after</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">previews</span><span class="o">.</span><span class="n">imageview_after</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">preview_image_difference</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">previews</span><span class="o">.</span><span class="n">imageview_difference</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">previews</span><span class="o">.</span><span class="n">setSizePolicy</span><span class="p">(</span><span class="n">QSizePolicy</span><span class="o">.</span><span class="n">Policy</span><span class="o">.</span><span class="n">Expanding</span><span class="p">,</span> <span class="n">QSizePolicy</span><span class="o">.</span><span class="n">Policy</span><span class="o">.</span><span class="n">Expanding</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">previewsLayout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">previews</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">clear_previews</span><span class="p">()</span>
 
@@ -619,10 +625,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">filterHelpButton</span><span class="o">.</span><span class="n">pressed</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">open_help_webpage</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">collapseToggleButton</span><span class="o">.</span><span class="n">pressed</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">toggle_filters_section</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">safeApply</span><span class="o">.</span><span class="n">setChecked</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="s1">&#39;safeApply&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="nb">bool</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">safeApply</span><span class="o">.</span><span class="n">setChecked</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="s1">'safeApply'</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="nb">bool</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">safeApply</span><span class="o">.</span><span class="n">stateChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">handle_safe_apply_check</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">handle_filter_selection</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">handle_filter_selection</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">window_ready</span> <span class="o">=</span> <span class="kc">True</span>
 
 <div class="viewcode-block" id="FiltersWindowView.closeEvent">
@@ -662,9 +668,9 @@
 <div class="viewcode-block" id="FiltersWindowView.handle_filter_selection">
 <a class="viewcode-back" href="../../../../../api/mantidimaging.gui.windows.operations.view.html#mantidimaging.gui.windows.operations.view.FiltersWindowView.handle_filter_selection">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">handle_filter_selection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filter_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Handle selection of a filter from the drop down list.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># If a divider select the one below the divider.</span>
         <span class="k">if</span> <span class="n">filter_name</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">presenter</span><span class="o">.</span><span class="n">divider</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">filterSelector</span><span class="o">.</span><span class="n">setCurrentIndex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filterSelector</span><span class="o">.</span><span class="n">currentIndex</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
@@ -676,7 +682,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">previews_updated</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
         <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
-            <span class="n">LOG</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;previews_updated has no connections to disconnect — expected on first filter selection&#39;</span><span class="p">)</span>
+            <span class="n">LOG</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'previews_updated has no connections to disconnect — expected on first filter selection'</span><span class="p">)</span>
         <span class="n">delete_all_widgets_from_layout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filterPropertiesLayout</span><span class="p">)</span>
 
         <span class="c1"># Do registration of new filter</span>
@@ -690,16 +696,16 @@
 <div class="viewcode-block" id="FiltersWindowView.handle_safe_apply_check">
 <a class="viewcode-back" href="../../../../../api/mantidimaging.gui.windows.operations.view.html#mantidimaging.gui.windows.operations.view.FiltersWindowView.handle_safe_apply_check">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">handle_safe_apply_check</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">settings</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s1">&#39;safeApply&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">safeApply</span><span class="o">.</span><span class="n">isChecked</span><span class="p">())</span></div>
+        <span class="n">settings</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="s1">'safeApply'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">safeApply</span><span class="o">.</span><span class="n">isChecked</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="FiltersWindowView.on_auto_update_triggered">
 <a class="viewcode-back" href="../../../../../api/mantidimaging.gui.windows.operations.view.html#mantidimaging.gui.windows.operations.view.FiltersWindowView.on_auto_update_triggered">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">on_auto_update_triggered</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Called when the signal indicating the filter, filter properties or data</span>
 <span class="sd">        has changed such that the previews are now out of date.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Disable the preview image box widget as it can misbehave if making a preview takes too long</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">previewImageIndex</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 
@@ -734,21 +740,9 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">previews</span><span class="o">.</span><span class="n">unlink_all_views</span><span class="p">()</span></div>
 
 
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">preview_image_before</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MIMiniImageView</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">previews</span><span class="o">.</span><span class="n">imageview_before</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">preview_image_after</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MIMiniImageView</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">previews</span><span class="o">.</span><span class="n">imageview_after</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">preview_image_difference</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MIMiniImageView</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">previews</span><span class="o">.</span><span class="n">imageview_difference</span>
-
 <div class="viewcode-block" id="FiltersWindowView.show_error_dialog">
 <a class="viewcode-back" href="../../../../../api/mantidimaging.gui.windows.operations.view.html#mantidimaging.gui.windows.operations.view.FiltersWindowView.show_error_dialog">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">show_error_dialog</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_error_dialog</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">notification_text</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">notification_icon</span><span class="o">.</span><span class="n">setPixmap</span><span class="p">(</span><span class="n">QApplication</span><span class="o">.</span><span class="n">style</span><span class="p">()</span><span class="o">.</span><span class="n">standardPixmap</span><span class="p">(</span><span class="n">QStyle</span><span class="o">.</span><span class="n">SP_MessageBoxCritical</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">notification_text</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">msg</span><span class="p">))</span></div>
@@ -767,7 +761,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">show_operation_completed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operation_name</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">notification_text</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">notification_icon</span><span class="o">.</span><span class="n">setPixmap</span><span class="p">(</span><span class="n">QApplication</span><span class="o">.</span><span class="n">style</span><span class="p">()</span><span class="o">.</span><span class="n">standardPixmap</span><span class="p">(</span><span class="n">QStyle</span><span class="o">.</span><span class="n">SP_DialogYesButton</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">notification_text</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">operation_name</span><span class="si">}</span><span class="s2"> completed successfully!&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notification_text</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">operation_name</span><span class="si">}</span><span class="s2"> completed successfully!"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="FiltersWindowView.show_operation_cancelled">
@@ -775,7 +769,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">show_operation_cancelled</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operation_name</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">notification_text</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">notification_icon</span><span class="o">.</span><span class="n">setPixmap</span><span class="p">(</span><span class="n">QApplication</span><span class="o">.</span><span class="n">style</span><span class="p">()</span><span class="o">.</span><span class="n">standardPixmap</span><span class="p">(</span><span class="n">QStyle</span><span class="o">.</span><span class="n">SP_DialogYesButton</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">notification_text</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">operation_name</span><span class="si">}</span><span class="s2"> cancelled, original data restored&quot;</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">notification_text</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">operation_name</span><span class="si">}</span><span class="s2"> cancelled, original data restored"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="FiltersWindowView.open_help_webpage">
@@ -790,7 +784,7 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_update_apply_all_button</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filter_name</span><span class="p">):</span>
-        <span class="n">list_of_apply_single_stack</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;ROI Normalisation&quot;</span><span class="p">,</span> <span class="s2">&quot;Flat-fielding&quot;</span><span class="p">,</span> <span class="s2">&quot;Sum Stack Intensities&quot;</span><span class="p">]</span>
+        <span class="n">list_of_apply_single_stack</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ROI Normalisation"</span><span class="p">,</span> <span class="s2">"Flat-fielding"</span><span class="p">,</span> <span class="s2">"Sum Stack Intensities"</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">filter_name</span> <span class="ow">in</span> <span class="n">list_of_apply_single_stack</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">applyToAllButton</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -800,7 +794,7 @@
 <a class="viewcode-back" href="../../../../../api/mantidimaging.gui.windows.operations.view.html#mantidimaging.gui.windows.operations.view.FiltersWindowView.roi_visualiser">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">roi_visualiser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">roi_field</span><span class="p">,</span> <span class="n">roi_button</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">presenter</span><span class="o">.</span><span class="n">stack</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="c1"># If nothing has been loaded then we can&#39;t visualise anything</span>
+            <span class="c1"># If nothing has been loaded then we can't visualise anything</span>
             <span class="k">return</span>
 
         <span class="n">roi_field</span><span class="o">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
@@ -812,7 +806,7 @@
 
         <span class="c1"># Get the ROI values from the input field</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">roi_values</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">roi_field</span><span class="o">.</span><span class="n">text</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;,&#39;</span><span class="p">)]</span>
+            <span class="n">roi_values</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">roi_field</span><span class="o">.</span><span class="n">text</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)]</span>
         <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
             <span class="n">roi_values</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -832,12 +826,12 @@
 <div class="viewcode-block" id="FiltersWindowView.toggle_filters_section">
 <a class="viewcode-back" href="../../../../../api/mantidimaging.gui.windows.operations.view.html#mantidimaging.gui.windows.operations.view.FiltersWindowView.toggle_filters_section">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">toggle_filters_section</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">collapseToggleButton</span><span class="o">.</span><span class="n">text</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;&lt;&lt;&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">collapseToggleButton</span><span class="o">.</span><span class="n">text</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"&lt;&lt;"</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">splitter</span><span class="o">.</span><span class="n">setSizes</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">9999</span><span class="p">])</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">collapseToggleButton</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">&quot;&gt;&gt;&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">collapseToggleButton</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">"&gt;&gt;"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">splitter</span><span class="o">.</span><span class="n">setSizes</span><span class="p">([</span><span class="mi">200</span><span class="p">,</span> <span class="mi">9999</span><span class="p">])</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">collapseToggleButton</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">&quot;&lt;&lt;&quot;</span><span class="p">)</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">collapseToggleButton</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span><span class="s2">"&lt;&lt;"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="FiltersWindowView.lock_zoom_changed">

@@ -591,11 +591,14 @@
 <li><p><a class="reference external" href="https://github.com/mantidproject/mantidimaging/issues/3260">#3260</a>: Resolve issue where the live viewer intensity plot recalculation beace slow for large numbers of watched images. The fix optimises how the intensity is recalculated when new images arrive.</p></li>
 <li><p><a class="reference external" href="https://github.com/mantidproject/mantidimaging/issues/3263">#3263</a>: Fix indentation warnings in PyCharm plugins reference page</p></li>
 <li><p><a class="reference external" href="https://github.com/mantidproject/mantidimaging/issues/3299">#3299</a>: Refresh the ROI normalisation air region when the selected stack changes rather than the sample ROI.</p></li>
+<li><p><a class="reference external" href="https://github.com/mantidproject/mantidimaging/issues/3317">#3317</a>: Fixed Nexus output path user deselction <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> and incorrect Applitools screenshot baselines for image and nexus dave dialogs.</p></li>
+<li><p><a class="reference external" href="https://github.com/mantidproject/mantidimaging/issues/3319">#3319</a>: Fixed Windows CI runner where unzip is no longer found on PATH as of Windows Server 2025 (vs2026) 20261207.335 so swapped over to Powershell Expand-Archive for now.</p></li>
 </ul>
 </section>
 <section id="developer-changes">
 <h2>Developer Changes<a class="headerlink" href="#developer-changes" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p><a class="reference external" href="https://github.com/mantidproject/mantidimaging/issues/963">#963</a>: Update to PyQt6, Python 3.13 and various other reliant dependencies. With the Update to PyQt6, refine Fusion light and dark GUI themes.</p></li>
 <li><p><a class="reference external" href="https://github.com/mantidproject/mantidimaging/issues/1839">#1839</a>: Restructure algorithm documentation to align with the Diátaxis framework and improve the PDHG-TV documentation.</p></li>
 <li><p><a class="reference external" href="https://github.com/mantidproject/mantidimaging/issues/1851">#1851</a>: Remove Maximum projection angle field from the reconstruction window</p></li>
 <li><p><a class="reference external" href="https://github.com/mantidproject/mantidimaging/issues/2597">#2597</a>: Add documentation of Mantid Imaging in research</p></li>

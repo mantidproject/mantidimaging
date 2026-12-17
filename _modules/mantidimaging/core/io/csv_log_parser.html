@@ -509,21 +509,21 @@
 <div class="viewcode-block" id="CSVLogFileParser">
 <a class="viewcode-back" href="../../../../api/mantidimaging.core.io.csv_log_parser.html#mantidimaging.core.io.csv_log_parser.CSVLogFileParser">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CSVLogFileParser</span><span class="p">(</span><span class="n">InstrumentLogParser</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Parser for instrument logs written following a strict CSV file format (header, row)</span>
 
 <span class="sd">    Requires a .csv suffix and an IMAGE COUNTER header. All other columns are optional.</span>
 <span class="sd">    Known optional headers are parsed when present and unrecognised headers are logged.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">REQUIRED_HEADERS</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">&quot;IMAGE COUNTER&quot;</span><span class="p">})</span>
+<span class="sd">    """</span>
+    <span class="n">REQUIRED_HEADERS</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"IMAGE COUNTER"</span><span class="p">})</span>
     <span class="n">COLUMN_DEFINITIONS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LogColumn</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;TIME STAMP&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">TIMESTAMP</span><span class="p">,</span> <span class="nb">str</span><span class="p">),</span>
-        <span class="s2">&quot;IMAGE TYPE&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">IMAGE_TYPE_IMAGE_COUNTER</span><span class="p">,</span> <span class="nb">str</span><span class="p">),</span>
-        <span class="s2">&quot;IMAGE COUNTER&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">PROJECTION_NUMBER</span><span class="p">,</span> <span class="nb">int</span><span class="p">),</span>
-        <span class="s2">&quot;PROJECTION ANGLE DEG&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">PROJECTION_ANGLE</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
-        <span class="s2">&quot;PIXEL SIZE&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">PIXEL_SIZE</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
-        <span class="s2">&quot;COUNTS BEFORE&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">COUNTS_BEFORE</span><span class="p">,</span> <span class="nb">int</span><span class="p">),</span>
-        <span class="s2">&quot;COUNTS AFTER&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">COUNTS_AFTER</span><span class="p">,</span> <span class="nb">int</span><span class="p">),</span>
+        <span class="s2">"TIME STAMP"</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">TIMESTAMP</span><span class="p">,</span> <span class="nb">str</span><span class="p">),</span>
+        <span class="s2">"IMAGE TYPE"</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">IMAGE_TYPE_IMAGE_COUNTER</span><span class="p">,</span> <span class="nb">str</span><span class="p">),</span>
+        <span class="s2">"IMAGE COUNTER"</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">PROJECTION_NUMBER</span><span class="p">,</span> <span class="nb">int</span><span class="p">),</span>
+        <span class="s2">"PROJECTION ANGLE DEG"</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">PROJECTION_ANGLE</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
+        <span class="s2">"PIXEL SIZE"</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">PIXEL_SIZE</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
+        <span class="s2">"COUNTS BEFORE"</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">COUNTS_BEFORE</span><span class="p">,</span> <span class="nb">int</span><span class="p">),</span>
+        <span class="s2">"COUNTS AFTER"</span><span class="p">:</span> <span class="p">(</span><span class="n">LogColumn</span><span class="o">.</span><span class="n">COUNTS_AFTER</span><span class="p">,</span> <span class="nb">int</span><span class="p">),</span>
     <span class="p">}</span>
     <span class="n">_warned_headers</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">set</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>  <span class="c1"># cache to avoid duplicate logs (see: #3251)</span>
 
@@ -531,33 +531,33 @@
 <a class="viewcode-back" href="../../../../api/mantidimaging.core.io.csv_log_parser.html#mantidimaging.core.io.csv_log_parser.CSVLogFileParser.match">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Override InstrumentLogParser.match to return if lines</span>
 <span class="sd">        and filename match expected format for a strict CSV log file.</span>
 <span class="sd">        Robust against extra whitespace around headers.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;.csv&quot;</span><span class="p">:</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">".csv"</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">lines</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
-        <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="n">header</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">header</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)}</span>
+        <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="n">header</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">header</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)}</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">REQUIRED_HEADERS</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="CSVLogFileParser.parse">
 <a class="viewcode-back" href="../../../../api/mantidimaging.core.io.csv_log_parser.html#mantidimaging.core.io.csv_log_parser.CSVLogFileParser.parse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LogDataType</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parse CSV log file to dictionary map, clearing headers of whitespace and</span>
 <span class="sd">        checking for optional and unrecognised headers</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lines</span> <span class="k">if</span> <span class="n">line</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
+<span class="sd">        """</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lines</span> <span class="k">if</span> <span class="n">line</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">]</span>
         <span class="n">reader</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
         <span class="n">fieldnames</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">fieldnames</span>
         <span class="n">rows</span> <span class="o">=</span> <span class="p">[{</span><span class="n">header</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span> <span class="n">value</span> <span class="k">for</span> <span class="n">header</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">reader</span><span class="p">)]</span>
 
         <span class="k">if</span> <span class="n">fieldnames</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;CSV log file is missing header row&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"CSV log file is missing header row"</span><span class="p">)</span>
         <span class="n">fieldnames</span> <span class="o">=</span> <span class="p">[</span><span class="n">header</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">header</span> <span class="ow">in</span> <span class="n">fieldnames</span><span class="p">]</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_log_unrecognised_headers</span><span class="p">(</span><span class="n">fieldnames</span><span class="p">)</span>
@@ -567,19 +567,19 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_log_unrecognised_headers</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">fieldnames</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Log unrecognised headers to ensure it is clear what data is and isn&#39;t being parsed</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Log unrecognised headers to ensure it is clear what data is and isn't being parsed</span>
+<span class="sd">        """</span>
         <span class="n">unrecognised</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">fieldnames</span><span class="p">)</span> <span class="o">-</span> <span class="nb">frozenset</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">COLUMN_DEFINITIONS</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
         <span class="k">if</span> <span class="n">unrecognised</span> <span class="ow">and</span> <span class="n">unrecognised</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_warned_headers</span><span class="p">:</span>
-            <span class="n">LOG</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ignoring unrecognised CSV headers: </span><span class="si">{</span><span class="nb">set</span><span class="p">(</span><span class="n">unrecognised</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">LOG</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ignoring unrecognised CSV headers: </span><span class="si">{</span><span class="nb">set</span><span class="p">(</span><span class="n">unrecognised</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="bp">cls</span><span class="o">.</span><span class="n">_warned_headers</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">unrecognised</span><span class="p">)</span>
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_parse_columns</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">fieldnames</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">LogDataType</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parse known CSV headers and convert to mapped types</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">data</span><span class="p">:</span> <span class="n">LogDataType</span> <span class="o">=</span> <span class="p">{}</span>
 
         <span class="k">for</span> <span class="n">header</span><span class="p">,</span> <span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">converter</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">COLUMN_DEFINITIONS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>

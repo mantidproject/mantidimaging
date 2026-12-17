@@ -615,17 +615,17 @@ user to select which ROIs to plot.</p>
 <dd><p>Set data in table roi name and colour - str and Tuple(int,int,int)
 and set background colour of colour column</p>
 <p>&#64;param index: index of selected row
-&#64;param role: Qt.DisplayRole or Qt.BackgroundRole
+&#64;param role: Qt.ItemDataRole.DisplayRole or Qt.ItemDataRole.BackgroundRole
 &#64;return: ROI name or colour values and background colour of colour column</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mantidimaging.gui.windows.spectrum_viewer.roi_table_model.TableModel.flags">
-<span class="sig-name descname"><span class="pre">flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QModelIndex</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ItemFlags</span></span></span><a class="reference internal" href="../_modules/mantidimaging/gui/windows/spectrum_viewer/roi_table_model.html#TableModel.flags"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mantidimaging.gui.windows.spectrum_viewer.roi_table_model.TableModel.flags" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QModelIndex</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">&lt;lambda&gt;</span></span></span><a class="reference internal" href="../_modules/mantidimaging/gui/windows/spectrum_viewer/roi_table_model.html#TableModel.flags"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mantidimaging.gui.windows.spectrum_viewer.roi_table_model.TableModel.flags" title="Link to this definition">#</a></dt>
 <dd><p>Handle selection of table rows to disable selection of ROI colour column
 if index is equal to roi, item not editable</p>
 <p>&#64;param index: index of selected row
-&#64;return: Qt.ItemIsEnabled | Qt.ItemIsSelectable</p>
+&#64;return: Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable</p>
 </dd></dl>
 
 <dl class="py method">
@@ -643,7 +643,7 @@ if index is equal to roi, item not editable</p>
 <dd><p>Set horizontal colum header names to ROI and Colour</p>
 <p>&#64;param section: column number
 &#64;param orientation: horizontal
-&#64;param role: Qt.DisplayRole
+&#64;param role: Qt.ItemDataRole.DisplayRole
 &#64;return: ROI or Colour</p>
 </dd></dl>
 
@@ -698,7 +698,7 @@ in table and is not default ‘roi’ ROI or duplicate</p>
 <dd><p>Set data in table. Called by Qt when value is changed from the GUI</p>
 <p>&#64;param index: index of selected row
 &#64;param value: new value
-&#64;param role: Qt.EditRole</p>
+&#64;param role: Qt.ItemDataRole.EditRole</p>
 </dd></dl>
 
 <dl class="py method">
