@@ -577,7 +577,10 @@ class MainWindowPresenterTest(unittest.TestCase):
         self.view.add_to_dataset_dialog.presenter.images = new_images = generate_images()
         self.view.add_to_dataset_dialog.images_type = images_type
 
-        self.presenter.create_single_tabbed_images_stack = mock.Mock()
+        new_visualiser = mock.Mock()
+        new_visualiser.id = new_images.id
+        self.view.create_stack_window.return_value = new_visualiser
+        self.presenter._focus_on_newest_stack_tab = mock.Mock()
         self.presenter._close_unused_visualisers = mock.Mock()
         self.view.add_toplevel_item_to_dataset_tree_widget.return_value = mock_top_item = mock.Mock()
         self.view.add_item_to_dataset_tree_widget.return_value = mock_top_item
@@ -593,7 +596,9 @@ class MainWindowPresenterTest(unittest.TestCase):
         self.assertIn(call(treeview_label, new_images.id, mock_top_item),
                       self.view.add_item_to_dataset_tree_widget.mock_calls)
 
-        self.presenter.create_single_tabbed_images_stack.assert_called_once_with(new_images)
+        self.view.create_stack_window.assert_called_once_with(new_images)
+        self.assertEqual(len(self.presenter.stack_visualisers), 1)
+        self.assertIs(self.presenter.stack_visualisers[new_images.id], new_visualiser)
         self.view.model_changed.emit.assert_called_once()
         self.assertIn(new_images, self.dataset.all)
         self.presenter._close_unused_visualisers.assert_called_once()

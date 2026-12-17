@@ -183,7 +183,9 @@ class FakeFSTestCase(pyfakefs.fake_filesystem_unittest.TestCase):
 
     def setUp(self) -> None:
         super().setUp()
-        self.setUpPyfakefs()
+        # Skip FakeFS use for shared memory modules as shared memory system C functions require real file descriptors
+        # See PyfakeFS issue: #950
+        self.setUpPyfakefs(additional_skip_names=["multiprocessing.shared_memory", "multiprocessing.resource_tracker"])
         if sys.platform == 'linux':
             self.fs.add_real_file("/proc/meminfo", read_only=True)
 

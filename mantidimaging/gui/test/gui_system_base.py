@@ -7,11 +7,12 @@ import logging
 import unittest
 from unittest import mock
 
-from PyQt5 import QtCore
-from PyQt5.QtCore import Qt, QTimer
-from PyQt5.QtTest import QTest
-from PyQt5.QtWidgets import QApplication, QMessageBox, QInputDialog, QDialog
+from PyQt6 import QtCore
+from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtTest import QTest
+from PyQt6.QtWidgets import QApplication, QMessageBox, QInputDialog, QDialog
 import pytest
+import pyqtgraph as pg
 
 from mantidimaging.core.utility.data_containers import FILE_TYPES
 from mantidimaging.test_helpers.qt_test_message_handler import qt_message_handler
@@ -64,6 +65,9 @@ class GuiSystemBase(unittest.TestCase):
                    message="Main window did not close within 3 seconds")
         self.assertDictEqual(self.main_window.presenter.model.datasets, {})
         del self.main_window
+        # Clear stored views to avoid build-up in graveyard slowing down subsequent tests on rebuild
+        pg.ViewBox.AllViews.clear()
+        pg.ViewBox.NamedViews.clear()
 
         # if self._outcome.result._excinfo is None then there were no AssertionErrors during the test
         test_error = self._outcome.result._excinfo  # type: ignore
@@ -99,7 +103,7 @@ class GuiSystemBase(unittest.TestCase):
             if isinstance(widget, QMessageBox) and widget.isVisible():
                 for button in widget.buttons():
                     if button.text().replace("&", "") == button_text:
-                        QTest.mouseClick(button, Qt.LeftButton)
+                        QTest.mouseClick(button, Qt.MouseButton.LeftButton)
                         return
                 button_texts = [button.text() for button in widget.buttons()]
                 raise ValueError(f"Could not find button '{button_text}' in {button_texts}.\n"
