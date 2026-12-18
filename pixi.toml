@@ -45,7 +45,7 @@ parameterized = "0.9.*"
 # Packages required for development and building
 [feature.dev.dependencies]
 gitpython = "3.1.*"
-coverage = ">=7.6,<8"
+coverage = ">=7.10.6,<8"
 coveralls = "4.1.*"
 pyinstaller = "6.21.*"
 make = ">=4.4,<5"
