@@ -8,6 +8,8 @@ channels:
 # Dependencies that can be installed with conda should be in conda/meta.yaml
 dependencies:
   - mantidimaging>=2.8.0
-  - conda-forge::numexpr # https://github.com/mantidproject/mantidimaging/issues/1774
+  - conda-forge::numexpr>=2.11,<3 # https://github.com/mantidproject/mantidimaging/issues/1774
   - numba==0.61.* # https://github.com/numba/numba/issues/10239
   - ipp=2021.12 # https://github.com/mantidproject/mantidimaging/issues/2354
+  - pip:
+      - qt-material>=2.17,<2.18
