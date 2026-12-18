@@ -17,6 +17,7 @@ from mantidimaging import helper as h
 from mantidimaging.core.gpu import utility as gpu
 from mantidimaging.core.operations.base_filter import BaseFilter
 from mantidimaging.core.parallel import shared as ps
+from mantidimaging.core.utility.cuda_check import CudaChecker
 from mantidimaging.core.utility.progress_reporting import Progress
 from mantidimaging.gui.utility import add_property_to_form
 from mantidimaging.gui.utility.qt_helpers import Type, on_change_and_disable
@@ -126,6 +127,7 @@ class MedianFilter(BaseFilter):
                                             tooltip='Run the median filter on the GPU',
                                             form=form,
                                             on_change=on_change)
+        gpu_field.setEnabled(CudaChecker().cuda_is_present())
 
         return {'size_field': size_field, 'mode_field': mode_field, 'use_gpu_field': gpu_field}
 

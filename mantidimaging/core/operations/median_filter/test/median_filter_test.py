@@ -93,6 +93,18 @@ class MedianTest(unittest.TestCase):
         self.assertEqual(mode_field.currentText.call_count, 1)
         self.assertEqual(use_gpu_field.isChecked.call_count, 1)
 
+    @parameterized.expand([("with_cuda", True), ("without_cuda", False)])
+    def test_use_gpu_only_enabled_with_cuda(self, _, cuda_present):
+        module = "mantidimaging.core.operations.median_filter.median_filter"
+        gpu_field = mock.Mock()
+        with mock.patch(f"{module}.CudaChecker") as cuda_checker, \
+                mock.patch(f"{module}.add_property_to_form", return_value=(None, gpu_field)), \
+                mock.patch(f"{module}.KernelSpinBox"), mock.patch(f"{module}.QLabel"):
+            cuda_checker.return_value.cuda_is_present.return_value = cuda_present
+            MedianFilter.register_gui(mock.Mock(), mock.Mock(), mock.Mock())
+
+        gpu_field.setEnabled.assert_called_once_with(cuda_present)
+
     @parameterized.expand([("CPU", True), ("GPU", False)])
     def test_executed_with_nan(self, _, use_cpu):
         if not use_cpu and not gpu.gpu_available():
