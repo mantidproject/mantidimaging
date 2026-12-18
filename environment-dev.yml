@@ -12,6 +12,7 @@ dependencies:
   - pip
   - pip:
       - eyes-images==5.23.*
+      - qt-material>=2.17,<2.18
   - yapf==0.43.*
   - mypy==1.17
   - types-requests

@@ -39,7 +39,6 @@ requirements:
     - jenkspy=0.4.*
     - pyqt6>=6.12,<6.13
     - pyqtgraph>=0.14,<0.15
-    - qt-material=2.17
     - darkdetect=0.8.0
     - ccpi-viewer=25.0.*
     - vtk>=9.6.2,<9.6.3
