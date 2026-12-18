@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import time
 import typing
+from multiprocessing import Queue, Process, Event
+from multiprocessing.synchronize import Event as EventClass
 from operator import attrgetter
 from typing import TYPE_CHECKING
 from pathlib import Path
@@ -186,6 +188,9 @@ class LiveViewerWindowModel:
         """Close the model."""
         if self.image_watcher:
             self.image_watcher.remove_path()
+            if self.image_watcher.exit_event is not None:
+                self.image_watcher.exit_event.set()
+            self.image_watcher.process.kill()
             self.image_watcher = None
         self.presenter = None  # type: ignore # Model instance to be destroyed -type can be inconsistent
 
@@ -253,6 +258,12 @@ class ImageWatcher(QObject):
     """Signal emitted to update the Live Viewer Spectrum"""
     recent_image_changed = pyqtSignal(Path)
     """Signal emitted when the most recent image is modified"""
+    handle_directory_change = pyqtSignal()
+
+    queue: Queue | None = None
+    out_queue: Queue | None = None
+    go_event: EventClass | None = None
+    exit_event: EventClass | None = None
 
     def __init__(self, directory: Path):
         """
@@ -279,33 +290,31 @@ class ImageWatcher(QObject):
         self.sub_directories: dict[Path, SubDirectory] = {}
         self.add_sub_directory(SubDirectory(self.directory))
 
-    def find_images(self, directory: Path) -> list[Image_Data]:
-        """
-        Find all the images in the directory.
-        """
-        image_files = []
-        for file_path in directory.iterdir():
-            if self._is_image_file(file_path.name):
-                try:
-                    image_obj = Image_Data(file_path)
-                    image_files.append(image_obj)
-                except FileNotFoundError:
-                    continue
+        self.timer = QTimer()
+        self.timer.setInterval(1)
+        self.timer.timeout.connect(self.check_queue)
 
-        return image_files
+        self.create_queues_and_events()
+        self.create_and_start_process()
+        self.file_image_number_tracker: dict[SubDirectory, int] = {}
 
-    def find_sub_directories(self, directory: Path) -> None:
-        # COMPAT python < 3.12 - Can replace with Path.walk()
-        try:
-            for filename in directory.glob("**/*"):
-                if filename.is_dir():
-                    self.add_sub_directory(SubDirectory(filename))
-        except FileNotFoundError:
-            pass
+    def create_queues_and_events(self):
+        self.queue = Queue()
+        self.out_queue = Queue()
+        self.go_event = Event()
+        self.exit_event = Event()
 
-    def sort_sub_directory_by_modified_time(self) -> None:
-        self.sub_directories = dict(
-            sorted(self.sub_directories.items(), key=lambda p: p[1].modification_time, reverse=True))
+    def create_and_start_process(self):
+        self.process = Process(
+            target=find_sub_directories,
+            args=(
+                self.queue,
+                self.out_queue,
+                self.go_event,
+                self.exit_event,
+            ),
+        )
+        self.process.start()
 
     @staticmethod
     def sort_images_by_modified_time(images: list[Image_Data]) -> list[Image_Data]:
@@ -346,31 +355,12 @@ class ImageWatcher(QObject):
         if not self.sub_directories:
             raise FileNotFoundError(f"Live directory not found: {self.directory}"
                                     "\nHas it been deleted?")
-        self.find_sub_directories(directory_path)
-        self.sort_sub_directory_by_modified_time()
 
-        for newest_directory in self.sub_directories.values():
-            try:
-                images = self.find_images(newest_directory.path)
-            except FileNotFoundError:
-                images = []
-
-            if len(images) > 0:
-                break
-        images = self.sort_images_by_modified_time(images)
-        self.update_recent_watcher(images[-1:])
-        self.image_changed.emit(images)
-
-    @staticmethod
-    def _is_image_file(file_name: str) -> bool:
-        """
-        Check if a file is an tiff or tif image file.
-
-        :param file_name: name of file
-        :return: True if file is an image file
-        """
-        image_extensions = ('tif', 'tiff', 'fits')
-        return file_name.rpartition(".")[2].lower() in image_extensions
+        if self.queue is not None:
+            self.queue.put((self.directory, self.sub_directories))
+        if self.go_event is not None:
+            self.go_event.set()
+        self.timer.start()
 
     def remove_path(self) -> None:
         """
@@ -393,6 +383,9 @@ class ImageWatcher(QObject):
     def add_sub_directory(self, sub_dir: SubDirectory) -> None:
         if sub_dir.path not in self.sub_directories:
             self.watcher.addPath(str(sub_dir.path))
+        else:
+            if sub_dir.mtime < self.sub_directories[sub_dir.path].mtime:
+                return
 
         self.sub_directories[sub_dir.path] = sub_dir
 
@@ -406,3 +399,73 @@ class ImageWatcher(QObject):
         for sub_dir in list(self.sub_directories):
             if sub_dir.is_relative_to(directory) and not sub_dir.exists():
                 self.remove_sub_directory(sub_dir)
+
+    def check_queue(self):
+        """Check for new data in the queue."""
+        if self.process is None or not self.process.is_alive():
+            self.timer.stop()
+
+        self.out_queue.put(None)
+        for item in iter(self.out_queue.get, None):
+            if isinstance(item, list):
+                self.update_recent_watcher(item[-1:])
+                self.image_changed.emit(item)
+            elif isinstance(item, dict):
+                for sub in item.values():
+                    self.add_sub_directory(sub)
+        # After out_queue is cleared, check if there are more paths to be processed in queue
+        if self.queue.qsize() > 0:
+            self.go_event.set()
+
+
+def is_image_file(file_name):
+    image_extensions = ('tif', 'tiff', 'fits')
+    return file_name.rpartition(".")[2].lower() in image_extensions
+
+
+def find_images(directory):
+    image_files = []
+    for file_path in directory.iterdir():
+        if is_image_file(file_path.name):
+            try:
+                image_obj = Image_Data(file_path)
+                image_files.append(image_obj)
+            except FileNotFoundError:
+                continue
+
+    return image_files
+
+
+def find_sub_directories(queue: Queue, out_queue: Queue, go_event: EventClass, exit_event: EventClass):
+    while True:
+        go_event.wait()
+        if exit_event.is_set():
+            return
+        go_event.clear()
+        directory, sub_dirs = queue.get()
+
+        try:
+            for dirpath, _, _ in directory.walk():
+                if Path(dirpath) in sub_dirs:
+                    if SubDirectory(Path(dirpath)).mtime < sub_dirs[Path(dirpath)].mtime:
+                        continue
+                else:
+                    sub_dirs[Path(dirpath)] = SubDirectory(Path(dirpath))
+        except FileNotFoundError:
+            pass
+
+        sorted_sub_dirs = dict(sorted(sub_dirs.items(), key=lambda p: p[1].modification_time, reverse=True))
+        out_queue.put(sorted_sub_dirs)
+
+        for newest_directory in sorted_sub_dirs.keys():
+            try:
+                images = find_images(newest_directory)
+            except FileNotFoundError:
+                images = []
+
+            if len(images) > 0:
+                break
+
+        images = sorted(images, key=lambda x: x.image_modified_time)
+
+        out_queue.put(images)
