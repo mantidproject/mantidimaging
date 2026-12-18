@@ -7,30 +7,31 @@ channels:
   - https://software.repos.intel.com/python/conda/
 dependencies:
   - mantidimaging>=2.8.0
-  - conda-forge::numexpr # https://github.com/mantidproject/mantidimaging/issues/1774
+  - conda-forge::numexpr>=2.11,<3 # https://github.com/mantidproject/mantidimaging/issues/1774
   - numba==0.61.* # https://github.com/numba/numba/issues/10239
   - pip
   - pip:
       - eyes-images==5.23.*
+      - qt-material>=2.17,<2.18
   - yapf==0.43.*
   - mypy==1.17
   - types-requests
   - types-pyyaml
   - types-docutils
-  - pytest==7.4.*
-  - pytest-cov==4.1.*
-  - pytest-randomly==3.15.*
-  - pytest-xdist==3.3.*
+  - pytest==9.2.*
+  - pytest-cov==7.1.*
+  - pytest-randomly==5.1.*
+  - pytest-xdist==3.8.*
   - testfixtures==7.2.*
   - gitpython==3.1.*
-  - coverage==7.4.*
-  - coveralls==4.0.*
-  - pyfakefs==5.3.*
+  - coverage>=7.10.6,<8
+  - coveralls==4.1.*
+  - pyfakefs==5.10.*
   - parameterized==0.9.*
   - pyinstaller==6.21.*
   - pyright=1.1.410
   - make>=4.4,<5
-  - ruff=0.3.7
+  - ruff>=0.9,<1
   - pre-commit==3.5.*
   - sphinx==8.2.*
   - pydata-sphinx-theme==0.16.*
