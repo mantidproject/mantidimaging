@@ -34,6 +34,11 @@ class ParallelManagerTest(unittest.TestCase):
         generated_name = pm.generate_mi_shared_mem_name()
         self.assertTrue(pm._is_mi_shared_mem(generated_name))
 
+    def test_generated_mi_shared_mem_name_fits_macos_name_limit(self):
+        with patch.object(pm, 'CURRENT_PID', 1234567890):
+            generated_name = pm.generate_mi_shared_mem_name()
+        self.assertLessEqual(len(generated_name), 30)
+
     @parameterized.expand(MEM_NAME_FORMATS + [("Old_PID", f'MI_{OLD_PID}_123-456-789', False)])
     def test_is_mi_memory_from_current_process(self, _, mem_name, expected):
         with patch('mantidimaging.core.parallel.manager.CURRENT_PID', CURRENT_PID):
