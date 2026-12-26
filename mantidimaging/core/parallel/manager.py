@@ -55,7 +55,7 @@ def end_pool():
 
 
 def generate_mi_shared_mem_name() -> str:
-    return f'{MEM_PREFIX}_{CURRENT_PID}_{uuid.uuid4()}'
+    return f'{MEM_PREFIX}_{CURRENT_PID}_{uuid.uuid4().hex[:12]}'
 
 
 def clear_memory_from_current_process_linux() -> None:
